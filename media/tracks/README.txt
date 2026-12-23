@@ -1,3 +1,6 @@
+NOTE: the record player left the home page in the logo redesign, so nothing in
+this folder is loaded by the site any more. It is kept for later use.
+
 TRACKS DIRECTORY - assets for the record-player music player
 
 The page loads the web derivatives, not the masters. Masters stay in the repo
