@@ -238,15 +238,20 @@
   }
   @media (max-width:760px) and (prefers-reduced-motion:reduce){.song{position:relative;top:0}}
 
-  /* —— Albums: sleeves standing in a row; the front one falls forward to show the next —— */
+  /* —— Albums: sleeves standing in a row; scrolling makes the front one fall forward to show the next —— */
   .albums{
-    --size:clamp(240px,min(40vw,100svh - 232px),660px);--peek:24px;
-    display:grid;grid-template-columns:var(--size) minmax(0,1fr);align-items:end;gap:0 clamp(36px,6vw,110px);
-    padding:44px var(--pad) 48px;overflow:hidden;
+    --bar:60px;--step:42svh;
+    height:calc(100svh - var(--bar) + var(--step) * (var(--n,4) - .8));
     background:var(--album-bg,#FFD452);border-top:var(--line) solid var(--ink);border-bottom:var(--line) solid var(--ink);
     transition:background-color .5s;
   }
-  .crate{position:relative;height:calc(var(--size) + var(--peek) * 3);cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+  .flipper{
+    --size:clamp(170px,min(40vw,100svh - 232px),660px);--peek:24px;
+    position:sticky;top:var(--bar);height:calc(100svh - var(--bar));overflow:hidden;
+    display:grid;grid-template-columns:var(--size) minmax(0,1fr);align-items:end;align-content:center;gap:0 clamp(36px,6vw,110px);
+    padding:0 var(--pad) 8px;
+  }
+  .crate{position:relative;height:calc(var(--size) + var(--peek) * 3);cursor:pointer;-webkit-user-select:none;user-select:none}
   .sleeve{
     position:absolute;left:0;bottom:0;width:var(--size);height:var(--size);
     border:var(--line) solid var(--ink);background:var(--ink);transform-origin:50% 100%;
@@ -254,39 +259,41 @@
     transition:transform .6s var(--spring) var(--wait,0ms),visibility 0s;
   }
   .sleeve img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+  /* The front one starts to lean as the next flip comes near. */
+  .sleeve.front{transform:perspective(2200px) rotateX(var(--lean,0deg))}
   .sleeve.down{
     transform:perspective(2200px) rotateX(-90deg);visibility:hidden;
     transition:transform .5s cubic-bezier(.55,0,.85,.5) var(--wait,0ms),visibility 0s calc(.5s + var(--wait,0ms));
   }
-  @media (hover:hover){.crate:hover .front{transform:perspective(2200px) rotateX(-9deg)}}
   /* Every album's text shares one space, so nothing jumps when they change. */
-  .album-side{position:relative;display:grid;min-height:var(--size)}
-  .album{grid-area:1/1;display:flex;flex-direction:column;align-items:flex-start;visibility:hidden;opacity:0;transition:opacity .2s,visibility 0s .2s}
-  .album[data-on]{visibility:visible;opacity:1;transition:opacity .4s .25s,visibility 0s .2s}
+  .album-side{display:grid;min-height:var(--size)}
+  .album{grid-area:1/1;position:relative;display:flex;flex-direction:column;align-items:flex-start;opacity:0;pointer-events:none;transition:opacity .2s}
+  .album[data-on]{opacity:1;pointer-events:auto;transition:opacity .4s .25s}
   .album h3{font-size:clamp(36px,4.6vw,74px);line-height:1.2}
   .album h3 small{display:inline-block;font-size:.56em;font-weight:inherit}
   .album .when{padding-top:8px;font-size:18px}
   .album .idea{max-width:27em;padding:clamp(14px,1.8vw,28px) 0 28px;font-size:clamp(19px,1.55vw,25px);line-height:1.75}
-  .album .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-right:168px}
+  .album .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
   .btn svg{flex:none;width:22px;height:22px;margin:0 9px 0 -5px}
-  .flip{position:absolute;right:0;bottom:0;display:flex;gap:6px}
-  .flip button{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:none;box-shadow:inset 0 0 0 2px var(--ink);transition:transform .3s var(--spring)}
-  @media (hover:hover){.flip button:hover{background:var(--ink);color:var(--paper)}}
-  .flip button:active{transform:scale(.94)}
-  .flip svg{width:24px;height:24px}
-  @media (max-width:1100px){.album .btn{padding:0 18px;font-size:17px}}
-  @media (max-width:1000px){
-    .album .btn{width:48px;padding:0}
-    .album .btn svg{margin:0;width:26px;height:26px}
+  @media (max-width:760px),(max-height:480px){
+    /* Links as icons beside the date, so the cover can stay large. */
+    .album .btns{position:absolute;right:0;top:36px;margin:0}
+    .album .btn{width:46px;min-height:46px;padding:0}
+    .album .btn svg{margin:0;width:25px;height:25px}
     .album .btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   }
+  @media (max-height:480px) and (min-width:761px){
+    .flipper{--size:clamp(150px,100svh - 160px,300px);--peek:16px}
+    .album .idea{font-size:17px;line-height:1.6;padding:12px 0 0}
+  }
   @media (max-width:760px){
-    .albums{--size:clamp(240px,min(100vw - 40px,100svh - 440px),460px);--peek:15px;display:block;padding:28px var(--pad) 32px}
+    .albums{--bar:54px;--step:38svh}
+    .flipper{--size:clamp(170px,min(100vw - 40px,100svh - 346px),460px);--peek:12px;align-content:center;grid-template-columns:minmax(0,1fr)}
     .crate{width:var(--size);margin:0 auto}
-    .album-side{min-height:0;padding-top:24px}
+    .album-side{min-height:0;padding-top:20px}
     .album h3{font-size:32px}
-    .album .when{padding-top:4px;font-size:17px}
-    .album .idea{padding:12px 0 20px;font-size:18px;line-height:1.7}
+    .album .when{padding-top:8px;font-size:17px}
+    .album .idea{padding:14px 0 0;font-size:17px;line-height:1.65}
   }
 
   /* —— About —— */
@@ -365,9 +372,6 @@
   <symbol id="i-form" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5v17h14V4h-3.5"/><path d="M8.5 2.5h7v3.5h-7z"/><path d="M8.5 11h7M8.5 15.5h4.5"/></g></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5h19v14h-19z"/><path d="M3 5.8l9 7.2 9-7.2"/></g></symbol>
   <symbol id="i-out" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M8.5 7H17v8.5"/></symbol>
-  <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></symbol>
-  <symbol id="i-prev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M20 12H4.5M11 5l-7 7 7 7"/></symbol>
-  <symbol id="i-next" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15.5M13 5l7 7-7 7"/></symbol>
 </svg>
 
 <header class="bar" id="bar" data-shown="false" inert>
@@ -424,13 +428,9 @@
 </section>
 
 <section class="albums" id="albums" aria-label="專輯">
-  <div class="crate" id="crate"></div>
-  <div class="album-side">
-    <div class="flip">
-      <button type="button" id="flip-prev" aria-label="上一張"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
-      <button type="button" id="flip-auto" aria-label="暫停自動翻頁"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
-      <button type="button" id="flip-next" aria-label="下一張"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
-    </div>
+  <div class="flipper">
+    <div class="crate" id="crate"></div>
+    <div class="album-side" id="album-side"></div>
   </div>
 </section>
 
@@ -703,12 +703,13 @@
       const here = gone >= q.far - .5;
       if (play) up = Math.sin(clamp((round - onset[i]) / 400) * Math.PI);
       // Scrolling on: they turn round and scurry back the way they came.
-      if (away > 0) { const run = W * .75 * away * away; x -= dir * run; stride += run * .6; face = -dir; stepping = 1; up = 0; }
+      if (away > 0) { const run = W * .75 * away * away; x -= dir * run; stride += run; face = -dir; stepping = 1; up = 0; }
       stepping = soft('stepping', stepping, 140);
       const toe = face || (i % 2 ? 1 : -1);
       face = soft('face', face, 160);
 
-      const phase = stride / (gap * 1.75) * Math.PI * 2 / 1.6, bob = stepping * Math.abs(Math.sin(phase)) * 1.3;
+      // One step carries the body exactly as far as the planted foot travels, so feet never slide.
+      const REACH = 5, phase = stride / (REACH * 2 * size) * Math.PI, bob = stepping * Math.abs(Math.sin(phase)) * 1.3;
       const sway = stepping * Math.sin(phase) * 4 + (look ? Math.sin(look * Math.PI * 2) * 5 : 0);
       if (n.size !== size) { n.size = size; n.all.style.width = 40 * size + 'px'; n.all.style.height = 64 * size + 'px'; }
       n.all.style.transform = `translate3d(${(x - 20 * size).toFixed(2)}px, ${(ground(x) - up * gap * 1.25 - 40 * size).toFixed(2)}px, 0)`;
@@ -719,7 +720,9 @@
 
       // Legs: hip, knee, foot. Feet swing in turn when walking and dangle in a hop.
       put(n.legs, { d: [-3.4, 3].map((hip, k) => {
-        const a = phase + k * Math.PI, reach = stepping * Math.cos(a) * 4.2 * toe, lift = stepping * Math.max(0, Math.sin(a)) * 3.6 + up * (k ? 1 : 2.4);
+        const turn = (phase / (Math.PI * 2) + k / 2) % 1, swing = turn < .5 ? 0 : turn * 2 - 1;
+        const reach = stepping * REACH * toe * (turn < .5 ? 1 - turn * 4 : ease(swing) * 2 - 1);
+        const lift = stepping * Math.sin(swing * Math.PI) * 4 + up * (k ? 1 : 2.4);
         const fx = hip + reach, fy = 16 - lift;
         return `M${hip} 5Q${((hip + fx) / 2 + toe * (1 + lift * .5)).toFixed(2)} ${(10.5 - lift * .3).toFixed(2)} ${fx.toFixed(2)} ${fy.toFixed(2)}l${toe * 3} ${(.2 - up).toFixed(2)}`;
       }).join('') });
@@ -927,11 +930,13 @@
         out('', 'Spotify', 'https://open.spotify.com/album/' + a.spotify, 'i-spotify'),
         out('', 'Apple Music', 'https://music.apple.com/gb/album/' + a.apple, 'i-apple')));
   });
-  crate.append(...sleeves); document.querySelector('.flip').before(...texts);
-  let front = 0;
+  crate.append(...sleeves); $('album-side').append(...texts);
+  const shelf = $('albums'), flipper = crate.parentNode;
+  shelf.style.setProperty('--n', N);
+  let front = -1;
   function flipTo(to) {
-    const from = front;
-    front = (to + N) % N;
+    const from = Math.max(0, front);
+    front = to;
     sleeves.forEach((n, i) => {
       // Several sleeves at once go one after another.
       const turn = front > from ? i - from : from - 1 - i;
@@ -939,45 +944,24 @@
       n.style.setProperty('--d', Math.max(0, i - front));
       n.classList.toggle('down', i < front);
       n.classList.toggle('front', i === front);
-      n.ariaHidden = String(i !== front);
       texts[i].toggleAttribute('data-on', i === front);
     });
-    $('albums').style.setProperty('--album-bg', albums[front].colour || '#fff');
-    wait();
+    shelf.style.setProperty('--album-bg', albums[front].colour || '#fff');
   }
-  // They turn by themselves every eight seconds, but only while the covers are on
-  // screen, and never while someone is about to press a button or has paused them.
-  // Any flip by hand starts the eight seconds again.
-  let auto = !calm.matches, seen = false, busy = false, clock = 0;
-  function wait() {
-    clearTimeout(clock);
-    if (auto && seen && !busy && !document.hidden && !player.open) clock = setTimeout(() => flipTo(front + 1), 8000);
+  // The section stays on screen while the page scrolls on, one flip per step.
+  const stepSize = () => (shelf.offsetHeight - flipper.offsetHeight) / (N - .8);
+  function flipByScroll() {
+    const s = Math.max(0, (parseFloat(getComputedStyle(flipper).top) - shelf.getBoundingClientRect().top) / stepSize()) + .4;
+    const now = Math.min(N - 1, Math.floor(s));
+    if (now !== front) flipTo(now);
+    const near = now < N - 1 && !calm.matches ? seg(s - now, .45, 1) : 0;
+    crate.style.setProperty('--lean', (ease(near) * -13).toFixed(1) + 'deg');
   }
-  const autoButton = () => {
-    $('flip-auto').setAttribute('aria-label', auto ? '暫停自動翻頁' : '自動翻頁');
-    $('flip-auto').querySelector('use').setAttribute('href', auto ? '#i-pause' : '#i-play');
-  };
-  $('flip-auto').addEventListener('click', () => { auto = !auto; autoButton(); wait(); });
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; wait(); }, { threshold: .6 }).observe(crate);
-  document.addEventListener('visibilitychange', wait);
-  player.addEventListener('close', wait);
-  const side = document.querySelector('.album-side');
-  side.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') { busy = !!e.target.closest('a'); wait(); } });
-  side.addEventListener('pointerleave', () => { busy = false; wait(); });
-  side.addEventListener('focusin', (e) => { busy = e.target.matches('a:focus-visible'); wait(); });
-  side.addEventListener('focusout', () => { busy = false; wait(); });
-  $('flip-prev').addEventListener('click', () => flipTo(front - 1));
-  $('flip-next').addEventListener('click', () => flipTo(front + 1));
-  // Click or tap for the next one; on a phone, swiping sideways goes either way.
-  let grab = null, swiped = false;
-  crate.addEventListener('pointerdown', (e) => { grab = e.clientX; swiped = false; });
-  crate.addEventListener('pointermove', (e) => {
-    if (grab === null || Math.abs(e.clientX - grab) < 36) return;
-    flipTo(front + (e.clientX < grab ? 1 : -1)); grab = null; swiped = true;
-  });
-  ['pointerup', 'pointercancel', 'pointerleave'].forEach(k => crate.addEventListener(k, () => { grab = null; }));
-  crate.addEventListener('click', () => { if (!swiped) flipTo(front + 1); });
-  autoButton(); flipTo(0);
+  const showAlbum = (i, behavior) => scrollTo({ behavior, top: shelf.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(flipper).top) + (i ? i + .1 : 0) * stepSize() });
+  // A click on the covers scrolls on to the next; reaching an album's links by keyboard shows that album.
+  crate.addEventListener('click', () => showAlbum((front + 1) % N, 'smooth'));
+  texts.forEach((n, i) => n.addEventListener('focusin', (e) => { if (i !== front && e.target.matches(':focus-visible')) showAlbum(i, 'instant'); }));
+  flipByScroll();
 
   // —— Bar ——
   const bar = $('bar'), barLinks = [...bar.querySelectorAll('nav a')], places = barLinks.map(a => document.querySelector(a.hash));
@@ -996,7 +980,7 @@
     pen.font = css.fontWeight + ' 100px ' + css.fontFamily;
     ADV = pen.measureText('回').width / 100;
   }
-  const frame = (now) => { queued = false; const busy = draw(now); updateBar(); if (busy) queue(); };
+  const frame = (now) => { queued = false; const busy = draw(now); flipByScroll(); updateBar(); if (busy) queue(); };
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
   addEventListener('scroll', queue, { passive: true });
   calm.addEventListener('change', queue);
