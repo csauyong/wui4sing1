@@ -29,7 +29,7 @@
 <link rel="apple-touch-icon" href="brand_assets/logo.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK:wght@400..700&family=WDXL+Lubrifont+TC&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK:wght@400..700&display=swap" rel="stylesheet">
 
 <style>
   :root{
@@ -41,10 +41,10 @@
     --album:#0162ED;
     --song:#FFF04A;
 
-    /* The display face is a single switch: change these two lines and the
-       Google Fonts link above. */
-    --display:"WDXL Lubrifont TC";
-    --display-weight:400;
+    /* Large text. To try another face, change these two lines and the Google
+       Fonts link above. */
+    --display:"Chiron Hei HK";
+    --display-weight:700;
     --text:"Chiron Hei HK","PingFang HK","Noto Sans HK",sans-serif;
 
     --pad:44px;
@@ -88,14 +88,13 @@
   .albums .btn.line:hover{background:var(--paper);color:var(--ink)}
 
   /* —— Opening: name, logo with verse, keys filling with videos —— */
-  .stage{position:relative;height:340vh;height:340svh;background:var(--stage-bg,#fff)}
+  .stage{position:relative;height:270vh;height:270svh;background:var(--stage-bg,#fff)}
   .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
   .pin > *{position:absolute}
   .name{position:static !important;line-height:1}
-  .name span{position:absolute;line-height:1;transform-origin:0 0;left:0;top:0;will-change:transform}
+  .name span{position:absolute;line-height:1;transform-origin:0 0;left:0;top:0}
   .name .jp{text-align:center}
-  .mark{height:auto}
-  .stage-nav{right:var(--pad);top:22px;display:flex;gap:30px;font-size:19px;font-weight:600}
+  .stage-nav{right:var(--pad);top:17px;display:flex;gap:30px;font-size:19px;font-weight:600}
   .stage-nav a{text-decoration:none;padding:10px 0}
   .stage-nav a:hover,.bar a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
   .stage-nav a:active,.bar a:active{opacity:.6}
@@ -105,37 +104,38 @@
   .key{padding:0;border:0;overflow:hidden;background:var(--ink)}
   .key img{width:100%;height:100%;object-fit:cover}
   .key:focus-visible{outline:none}
-  .key:focus-visible img{box-shadow:none;filter:brightness(.7)}
-  .tag{left:var(--pad);white-space:nowrap;line-height:1.2;font-weight:700;pointer-events:none}
-  .tag small{font-size:16px;font-weight:400;padding-left:10px}
+  .key .play{position:absolute;right:18px;bottom:16px;width:56px;height:56px;opacity:0}
   .verse{left:20px;right:20px;text-align:center;font-size:34px;font-weight:700;line-height:1.55}
   .verse span{display:inline-block}
   .verse cite{display:block;padding-top:10px;font-size:17px;font-style:normal;font-weight:400}
   .play{display:grid;place-items:center;border:0;border-radius:50%;background:var(--ink);color:var(--paper)}
   .play svg{width:42%;height:42%}
-  .stage .play{width:72px;height:72px;pointer-events:none}
-  .now{left:var(--pad);right:var(--pad);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 40px}
-  .now-title{display:flex;align-items:baseline;gap:14px;white-space:nowrap}
-  .now h2{font-size:40px;line-height:1.2}
-  .now .btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:clamp(350px,44vw,470px)}
-  .now .btn{padding:0 8px}
-  @media (min-width:761px){.now{flex-wrap:nowrap;gap:24px}}
-  @media (min-width:761px) and (max-width:1000px){.now .btn{font-size:16px} .tag small{display:none}}
+  .prompt{left:var(--pad);right:var(--pad);text-align:center;font-size:21px;font-weight:600}
+  .detail{left:var(--pad);right:var(--pad);display:flex;align-items:flex-end;justify-content:space-between;gap:20px 48px}
+  .detail h2{font-size:36px;line-height:1.2;white-space:nowrap}
+  .detail .when{font-size:17px;white-space:nowrap}
+  .credits{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 22px;margin:0;font-size:16px;line-height:1.6}
+  .credits div{white-space:nowrap}
+  .credits dt,.credits dd{display:inline;margin:0}
+  .credits dt{padding-right:7px}
+  .credits dd{font-weight:700}
   @media (max-width:1000px){.stage-nav{display:none}}
   @media (max-width:760px){
     .intro{gap:12px 20px}
     .intro p{font-size:20px}
     .verse{font-size:23px}
-    .stage .play{width:52px;height:52px}
-    .now h2{font-size:30px}
-    .now .btns{width:100%}
-    .now .btn{font-size:16px;padding:0 4px}
+    .detail{display:block}
+    .detail h2{font-size:40px}
+    .detail .when{font-size:18px}
+    .credits{display:block;padding-top:16px;font-size:17px;line-height:1.7}
+    .credits dt{display:inline-block;min-width:2.9em}
   }
   @media (max-height:560px) and (min-width:761px){
     .verse{font-size:24px;line-height:1.4}
     .intro p{font-size:22px}
-    .stage .play{width:56px;height:56px}
-    .now h2{font-size:32px}
+    .detail h2{font-size:27px}
+    .detail .when,.credits{font-size:15px}
+    .prompt{font-size:18px}
   }
   [hidden]{display:none !important}
 
@@ -149,7 +149,7 @@
     transition:transform .45s var(--spring);
   }
   .bar[data-shown="true"]{transform:none}
-  .bar .home{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:27px;line-height:1}
+  .bar .home{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:22px;line-height:1}
   .bar .home svg{width:52px}
   .bar nav{display:flex;gap:28px;font-size:18px;font-weight:600}
   .bar nav a{text-decoration:none;padding:10px 0}
@@ -163,7 +163,7 @@
   /* —— Songs —— */
   .songs{padding:104px var(--pad) 120px;max-width:1840px;margin:0 auto}
   .songs-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:40px}
-  .songs-head h2{font-size:clamp(34px,5.4vw,84px);line-height:1.15}
+  .songs-head h2{font-size:clamp(34px,4.7vw,76px);line-height:1.2}
   .sort{display:flex;border:2px solid var(--ink);border-radius:26px;overflow:hidden}
   .sort button{flex:1;min-height:48px;padding:0 22px;border:0;background:var(--paper);font-size:17px;font-weight:600;white-space:nowrap}
   .sort button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
@@ -184,7 +184,7 @@
   .still:hover img{transform:scale(1.03)}
   .still:hover .play,.still:focus-visible .play{opacity:1;transform:none}
   .still:active img{transform:none}
-  .song h3{font-size:31px;line-height:1.2}
+  .song h3{font-size:23px;line-height:1.3}
   .song .ref{font-size:16px;line-height:1.4}
   .links{display:flex;margin-right:-10px}
   .links a{width:44px;height:44px;display:grid;place-items:center;text-decoration:none;border-radius:50%;transition:transform .3s var(--spring)}
@@ -192,42 +192,55 @@
   .links a:active{transform:scale(.9)}
   .links svg{width:25px;height:25px}
   .links .txt{display:none}
-  .open-row{display:none}
+  .song .day{display:none}
 
   @media (max-width:760px){
-    /* Phone: one row per song; the open row shows the picture and its links. */
-    .songs{padding:56px 0 64px}
-    .songs-head{margin:0 var(--pad) 20px;gap:18px}
-    .songs-head h2{font-size:38px}
+    /* Phone: each song is a key in its own colour, title set vertically and
+       sides alternating. Every key sticks under the bar while the next one
+       slides over it, so the songs pile up as you scroll. */
+    .songs{padding:56px 0 0}
+    .songs-head{margin:0 var(--pad) 30px;gap:18px}
+    .songs-head h2{font-size:34px}
     .sort{width:100%}
-    .wall{display:block;border-top:var(--line) solid var(--ink)}
-    .song{grid-template-columns:minmax(0,1fr) 168px;gap:0;border-bottom:var(--line) solid var(--ink)}
-    .song .info{padding:12px 8px 10px var(--pad)}
-    .song h3{font-size:29px}
-    .song .still{grid-column:2;grid-row:1;height:90px;aspect-ratio:auto;clip-path:polygon(34px 0,100% 0,100% 100%,0 100%)}
-    .still .play{opacity:1;transform:none;right:14px;bottom:14px;width:48px;height:48px}
-    .song .links,.song .still .play{display:none}
-    .open-row{display:block;position:absolute;inset:0;width:100%;border:0;background:none}
-    .open-row:active{background:rgba(0,0,0,.08)}
-    .open-row:focus-visible{outline-offset:-5px}
-    .song[data-open]{display:block;background:var(--c)}
-    .song[data-open] .still{height:auto;aspect-ratio:16/9;clip-path:none}
-    .song[data-open] .still .play{display:grid}
-    .song[data-open] .open-row{display:none}
-    .song[data-open] .info{display:flex;align-items:baseline;gap:12px;padding:14px var(--pad) 0}
-    .song[data-open] .links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;padding:12px var(--pad) 20px}
-    .song[data-open] .links a{width:auto;height:46px;border-radius:23px;background:var(--ink);color:var(--paper);font-size:17px;font-weight:600}
-    .song[data-open] .links .txt{display:block}
-    .song[data-open] .links svg,.song[data-open] .links .yt{display:none}
-    .song[data-open] h3{font-size:32px}
+    .wall{display:block}
+    .song{
+      --slant:polygon(0 38px,112px 0,100% 0,100% 100%,0 100%);
+      position:sticky;top:54px;
+      display:grid;grid-template-columns:92px minmax(0,1fr);grid-template-areas:"info still" "links links";gap:0;
+      margin-top:-38px;padding:44px 0 46px;
+      background:var(--ink);clip-path:var(--slant);border-radius:0 28px 0 0;
+    }
+    .song:first-child{margin-top:0}
+    .song::before{content:"";position:absolute;inset:var(--line) 0 0;background:var(--c);clip-path:var(--slant);border-radius:inherit}
+    .song > *{position:relative}
+    .song .still{grid-area:still;height:214px;aspect-ratio:auto;margin-top:8px;clip-path:polygon(30px 0,100% 0,100% 100%,0 100%);background:none}
+    .song .info{grid-area:info;display:flex;flex-direction:column;align-items:center;justify-content:center;writing-mode:vertical-rl;padding:16px 0 0;height:222px}
+    .song h3{font-size:min(33px,calc(202px / var(--n)));line-height:1.3;align-self:flex-start;white-space:nowrap}
+    .song .ref{font-size:16px;line-height:1.6;align-self:flex-start;white-space:nowrap}
+    .song .num{text-combine-upright:all;margin-top:3px}
+    .song .links{grid-area:links;align-items:center;margin:0;padding:6px 14px 0 10px}
+    .song .day{display:block;margin-left:auto;font-size:16px}
+    .song .links a:hover{background:none}
+    .song .links svg{width:28px;height:28px}
+    .still .play{opacity:1;transform:none;right:14px;bottom:14px;width:46px;height:46px}
+    .song:nth-child(even){
+      --slant:polygon(0 0,calc(100% - 112px) 0,100% 38px,100% 100%,0 100%);
+      grid-template-columns:minmax(0,1fr) 92px;grid-template-areas:"still info" "links links";border-radius:28px 0 0 0;
+    }
+    .song:nth-child(even) .still{clip-path:polygon(0 0,calc(100% - 30px) 0,100% 100%,0 100%)}
+    .song:nth-child(even) .play{right:auto;left:14px}
+    .song:nth-child(even) .links{flex-direction:row-reverse;padding:6px 10px 0 20px}
+    .song:nth-child(even) .day{margin:0 auto 0 0}
+    .song:last-child{padding-bottom:16px}
   }
+  @media (max-width:760px) and (prefers-reduced-motion:reduce){.song{position:relative;top:0}}
 
   /* —— Albums —— */
   .albums{background:var(--album);color:var(--paper)}
   .shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   .album img{width:100%;aspect-ratio:1/1;object-fit:cover}
   .album-info{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;padding:22px var(--pad) 52px}
-  .album h3{font-size:clamp(30px,2.5vw,46px);line-height:1.2}
+  .album h3{font-size:clamp(25px,2.1vw,38px);line-height:1.3}
   .album .btn{padding:0 20px}
   .album .btns{display:flex;gap:8px}
   .albums :focus-visible{outline-color:var(--paper)}
@@ -236,7 +249,7 @@
     .shelf::-webkit-scrollbar{display:none}
     .album{flex:none;width:82vw;scroll-snap-align:start}
     .album-info{display:block;padding:16px var(--pad) 32px}
-    .album h3{font-size:29px;white-space:nowrap}
+    .album h3{font-size:25px;white-space:nowrap}
     .album p{font-size:17px;margin:2px 0 14px}
     .album .btns{display:grid;grid-template-columns:1fr 1fr}
     .album .btn{font-size:16px;padding:0 4px}
@@ -245,7 +258,7 @@
   /* —— About —— */
   .team{width:100%;height:clamp(330px,52vw,860px);object-fit:cover;object-position:55% 40%}
   .about-text{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 72px;padding:84px var(--pad) 112px;max-width:1840px;margin:0 auto}
-  .about-text h2{font-size:clamp(33px,4.2vw,66px);line-height:1.3}
+  .about-text h2{font-size:clamp(29px,3.6vw,58px);line-height:1.4}
   .prose{font-size:20px;line-height:1.9;max-width:36em}
   .prose p + p{margin-top:1.1em}
   .prose details{margin-top:1.1em}
@@ -260,10 +273,10 @@
   /* —— Footer —— */
   .foot{background:var(--ink);color:var(--paper);padding:52px 0 40px}
   .foot :focus-visible{outline-color:var(--paper);outline-offset:-4px}
-  .foot .big{display:block;padding:26px var(--pad) 14px;border-bottom:4px solid var(--paper);text-decoration:none;font-size:clamp(33px,5.2vw,80px);line-height:1.2}
+  .foot .big{display:block;padding:26px var(--pad) 14px;border-bottom:4px solid var(--paper);text-decoration:none;font-size:clamp(30px,4.6vw,72px);line-height:1.25}
   .foot .big:hover{background:var(--song);color:var(--ink)}
   .foot .big:active{opacity:.8}
-  .foot .mail{font-size:clamp(28px,5.2vw,80px)}
+  .foot .mail{font-size:clamp(27px,4.6vw,72px)}
   .foot ul{display:flex;flex-wrap:wrap;gap:4px 36px;margin:0;padding:30px var(--pad) 0;list-style:none;font-size:19px;font-weight:600}
   .foot li a{display:block;padding:9px 0;text-underline-offset:5px}
   .foot li a:hover{text-decoration-thickness:3px}
@@ -280,7 +293,7 @@
   .player::backdrop{background:rgba(0,0,0,.86)}
   .player iframe{display:block;width:100%;aspect-ratio:16/9;max-height:calc(100vh - 170px);max-height:calc(100svh - 170px);border:0;background:#000}
   .player-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:16px 20px}
-  .player-foot h2{font-size:32px;line-height:1.2}
+  .player-foot h2{font-size:28px;line-height:1.3}
   .player .btns{display:flex;flex-wrap:wrap;gap:8px}
   @media (max-width:760px){
     .player{width:100vw}
@@ -288,14 +301,9 @@
     .player .btn{font-size:16px;padding:0 6px}
   }
 
-  /* Choosing another song slides its key to the front. */
-  ::view-transition-group(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
-  ::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
-
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition-duration:1ms !important;animation-duration:1ms !important}
-    ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none !important}
   }
 </style>
 </head>
@@ -346,14 +354,10 @@
       <span>「在曠野有聲音呼喊着：</span><br><span>預備主的道，</span><span>修直他的路。」</span>
       <cite>馬太福音 3:3</cite>
     </blockquote>
-    <span class="play" id="stage-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
-    <div class="now" id="now" aria-live="polite">
-      <div class="now-title"><h2 class="display" id="now-title"></h2><span id="now-ref"></span></div>
-      <div class="btns">
-        <a class="btn" id="now-yt" target="_blank" rel="noopener">觀看影片</a>
-        <a class="btn line" id="now-sp" target="_blank" rel="noopener">Spotify</a>
-        <a class="btn line" id="now-am" target="_blank" rel="noopener">Apple Music</a>
-      </div>
+    <p class="prompt" id="prompt">將滑鼠移到琴鍵上，展開詩歌</p>
+    <div class="detail" id="detail">
+      <div><h2 class="display" id="d-title"></h2><p class="when" id="d-when"></p></div>
+      <dl class="credits" id="d-credits"></dl>
     </div>
   </div>
 </section>
@@ -419,23 +423,12 @@
 </dialog>
 
 <script src="data/songs.js"></script>
-<!-- PREVIEW ONLY: compare display fonts with ?font=round, ?font=marker or
-     ?font=plain on the address. Delete this block before merging. -->
-<script>
-(() => {
-  const f = { round: ['Chiron GoRound TC', 900, ':wght@900'], marker: ['LXGW Marker Gothic', 400, ''], plain: ['Chiron Hei HK', 700, ':wght@400..700'] }[new URLSearchParams(location.search).get('font')];
-  if (!f) return;
-  document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=' + f[0].replaceAll(' ', '+') + f[2] + '&display=swap' }));
-  document.documentElement.style.setProperty('--display', '"' + f[0] + '"');
-  document.documentElement.style.setProperty('--display-weight', f[1]);
-})();
-</script>
 <script>
 (() => {
   const SITE = window.WUI4SING1;
   const $ = (id) => document.getElementById(id);
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const phone = matchMedia('(max-width: 760px)');
+  const mouse = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 761px)');
 
   // —— Song helpers ——
   const BOOKS = ('創世記 出埃及記 利未記 民數記 申命記 約書亞記 士師記 路得記 撒母耳記上 撒母耳記下 列王紀上 列王紀下 歷代志上 歷代志下 以斯拉記 尼希米記 以斯帖記 約伯記 詩篇 箴言 傳道書 雅歌 以賽亞書 耶利米書 耶利米哀歌 以西結書 但以理書 何西阿書 約珥書 阿摩司書 俄巴底亞書 約拿書 彌迦書 那鴻書 哈巴谷書 西番雅書 哈該書 撒迦利亞書 瑪拉基書 '
@@ -449,6 +442,7 @@
     spotify: s.spotify ? 'https://open.spotify.com/track/' + s.spotify : SITE.artist.spotify,
     apple:   s.apple   ? 'https://music.apple.com/gb/song/' + s.apple  : SITE.artist.apple
   });
+  const day = (iso) => { if (!iso) return ''; const [y, m, d] = iso.split('-').map(Number); return `${y}年${m}月${d}日`; };
   // 1 to 99 in Chinese numerals, for the heading above the songs.
   const numeral = (n) => {
     if (n === 2) return '兩';
@@ -502,7 +496,7 @@
 
   // —— Opening ——
   const stage = $('top'), pin = $('pin'), five = SITE.songs.slice(0, 5);
-  let open = 0, ADV = 1;
+  let ADV = 1;                       // width of one character, as a share of its height
   // The logo on a 720 x 300 grid, horizon first: left, right, top, base, slant, corner.
   const LOGO = [[638,707,13,30,44,12],[474,672,53,90,74,26],[326,628,113,150,104,27],[168,584,172,210,104,28],[10,545,231,270,108,29]];
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -511,139 +505,176 @@
   const mix = (a, b, t) => a + (b - a) * t;
   const rgb = (h) => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16));
 
+  // Row 4 is the key nearest the viewer and holds the newest song.
+  const songAt = LOGO.map((_, i) => five[4 - i]);
   const rules = LOGO.map(() => el('div', { className: 'rule' }));
-  const keys = five.map((s, i) => {
-    const b = el('button', { type: 'button', className: 'key' }, picture(s));
-    b.addEventListener('click', () => { if (i === open) watch(s); else choose(i); });
+  const keys = songAt.map((s) => {
+    if (!s) return null;
+    const b = el('button', { type: 'button', className: 'key' }, picture(s), el('span', { className: 'play' }, icon('i-play')));
+    b.setAttribute('aria-label', '播放《' + s.title + '》');
+    b.addEventListener('click', () => watch(s));
     return b;
   });
-  const tags = five.map(s => el('div', { className: 'tag' }, s.title, el('small', {}, s.short)));
-  tags.forEach(t => t.setAttribute('aria-hidden', 'true'));
-  $('verse').before(...rules, ...keys, ...tags);
+  $('verse').before(...rules, ...keys.filter(Boolean));
 
   const glyphs = [...$('name').querySelectorAll('span[aria-hidden]:not(.jp)')];
   const ruby = [...$('name').querySelectorAll('.jp')];
   const lines = [...$('verse').children].filter(n => n.tagName !== 'BR');
-  const set = (n, s) => { for (const k in s) n.style[k] = typeof s[k] === 'number' && !['opacity', 'zIndex'].includes(k) ? s[k].toFixed(2) + 'px' : s[k]; };
+  const set = (n, s) => { for (const k in s) n.style[k] = typeof s[k] === 'number' ? s[k].toFixed(2) + 'px' : s[k]; };
   const show = (n, o) => { n.style.opacity = o.toFixed(3); n.style.visibility = o > 0.01 ? 'visible' : 'hidden'; };
 
   function progress() {
     const run = stage.offsetHeight - pin.offsetHeight;
     const p = clamp(-stage.getBoundingClientRect().top / Math.max(1, run));
     // With reduced motion the three pictures change without anything moving.
-    return calm.matches ? (p < .12 ? 0 : p < .68 ? .56 : 1) : p;
+    return calm.matches ? (p < .12 ? 0 : p < .62 ? .52 : 1) : p;
   }
 
-  function draw() {
-    const p = progress(), W = pin.clientWidth, H = pin.clientHeight;
-    const ph = W <= 760, low = H < 560, pad = ph ? 20 : 44;
-    const t1 = ease(seg(p, 0, .16)), t2 = ease(seg(p, .74, .96)), end = seg(p, .9, 1);
+  // —— Opening a key with the mouse ——
+  // The row under the pointer is worked out from where the rows are heading, not
+  // from the moving elements, so nothing flickers while they slide.
+  let pointer = null, active = -1, focused = -1, last = 0, bands = null;
+  const weight = [0, 0, 0, 0, 0];
+  pin.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { focused = -1; pointer = [e.clientX, e.clientY]; queue(); } });
+  pin.addEventListener('pointerleave', () => { pointer = null; queue(); });
+  pin.addEventListener('click', (e) => { if (active >= 0 && mouse.matches && !e.target.closest('a, button')) watch(songAt[active]); });
+  keys.forEach((k, i) => {
+    if (!k) return;
+    k.addEventListener('focus', () => { if (k.matches(':focus-visible')) { focused = i; queue(); } });
+    k.addEventListener('blur', () => { focused = -1; queue(); });
+  });
+  function rowUnderPointer(top) {
+    if (!pointer || !bands) return -1;
+    const x = pointer[0], y = pointer[1] - top, edge = bands[active + 1];
+    if (x < bands.x0 || x > bands.x1) return -1;
+    for (let i = 0; i < 5; i++) if (y >= edge[i] && y < edge[i + 1]) return songAt[i] ? i : -1;
+    return -1;
+  }
 
-    // Middle picture: the logo itself.
-    const Lw = Math.min(ph ? W * .84 : Math.min(980, W * .6), low ? H * .85 : H * 1.02), k = Lw / 720;
-    const ox = (W - Lw) / 2, oy = H * (ph ? .25 : low ? .17 : .16);
+  let told = null;
+  function tell(s) {
+    if (told === s) return;
+    told = s;
+    $('d-title').textContent = s.title;
+    $('d-when').textContent = passage(s) + (s.released ? '，' + day(s.released) : '');
+    $('d-credits').replaceChildren(...Object.entries(s.credits || {}).map(([role, who]) => el('div', {}, el('dt', {}, role), el('dd', {}, who))));
+    document.documentElement.style.setProperty('--song', s.colour);
+  }
 
-    // Lines on the first screen, always clear of the button above them.
-    const ly0 = H * (ph ? .86 : low ? .86 : .77), gap0 = ph ? 13 : low ? 10 : 22;
+  function draw(now = performance.now()) {
+    const p = progress(), W = pin.clientWidth, H = pin.clientHeight, top = pin.getBoundingClientRect().top;
+    const ph = W <= 760, low = H < 560, pad = ph ? 20 : 44, hover = mouse.matches;
+    const t1 = ease(seg(p, 0, .16)), t2 = ease(seg(p, .6, .86)), live = p > .88, end = seg(p, .86, .96);
 
-    // Last picture: the logo opened up, newest song nearest.
-    const head = ph ? 66 : low ? 60 : 96, meta = ph ? 138 : low ? 76 : 100, th = ph || low ? 4 : 6;
-    const room = H - head - meta;
-    const lanes = clamp(room - (ph ? W * .94 * .5625 : H * .455), room * .3, ph ? H * .43 : H * .34);
-    const hs = [.17, .215, .27, .345].map(f => f * lanes); hs.push(room - lanes);
-    const lefts  = ph ? [.6, .44, .28, .12, 0] : [.75, .62, .46, .28, .03];
-    const rights = ph ? [.02, .03, .045, .06, .06] : [.016, .026, .04, .06, .09];
+    // First picture: five lines across the screen, clear of the button above them.
+    const ly0 = H * (ph || low ? .86 : .77), gap0 = ph ? 13 : low ? 10 : 22;
+    // Second: the logo, with room for the verse. Third: the logo larger, holding the videos.
+    const k1 = Math.min(ph ? W * .84 : Math.min(980, W * .6), low ? H * .85 : H * 1.02) / 720;
+    const x1 = (W - 720 * k1) / 2, y1 = H * (ph ? .25 : low ? .17 : .16);
+    const head = ph ? 62 : low ? 58 : 80, foot = ph ? 0 : low ? 72 : 104;
+    const T = head + (low ? 2 : 10), B = H - foot, R = B - T;
+    const k2 = ph ? W * .92 / 720 : Math.min(W * .76, 1240, R * .84 / 260 * 720) / 720;
+    const x2 = (W - 720 * k2) / 2, y2 = ph ? H * .15 : T + (R - 260 * k2) / 2 - 13 * k2;
+    const lt2 = Math.max(3, 7 * k2);
 
-    const order = five.map((_, i) => i).filter(i => i !== open).reverse(); order.push(open);
-    let y = head;
-    order.forEach((si, n) => {
-      const i = n + 5 - order.length, L = LOGO[i], s = five[si], front = i === 4;
-      y += hs[i];
-      const g = (a, b, c) => mix(mix(a, b, t1), c, t2);
-      const h2 = hs[i] - th - (ph ? 5 : 8);
-      const ly = g(ly0 + i * gap0, oy + (L[3] - 3.5) * k, y - th);
-      const kh = g(0, (L[3] - L[2] - 3) * k, h2);
-      const step = ease(seg(p, .18 + (4 - i) * .06, .25 + (4 - i) * .06));
-      const film = seg(p, .6 + (4 - i) * .025, .66 + (4 - i) * .025);
-      const x = mix(ox + L[0] * k, lefts[i] * W, t2);
-      set(rules[i], { left: g(0, ox + 12 * k, 0), top: ly, width: g(W, 696 * k, W), height: g(3, 7 * k, th) });
-      const slant = mix(L[4] * k, front ? (ph ? 26 : W * .09) : h2 * .95, t2);
-      set(keys[si], {
-        left: x, top: ly - kh, height: Math.max(0, kh),
-        width: mix((L[1] - L[0]) * k, (1 - lefts[i] - rights[i]) * W, t2),
-        clipPath: `polygon(${slant.toFixed(2)}px 0, 100% 0, 100% 100%, 0 100%)`,
-        borderRadius: `0 ${mix(L[5] * k, front ? (ph ? 22 : 34) : (ph ? 12 : 18), t2).toFixed(2)}px 0 0`,
+    // Rows with one key open: the others close up, and the total never changes,
+    // so the pointer is always still inside the row it opened.
+    const shut = LOGO.map((_, i) => Math.min(i ? 60 * k2 * .66 : 20 * k2, R * .072));
+    const tight = shut.reduce((a, b) => a + b, 0);
+    const total = Math.min(R, Math.max(tight - shut[4] + 720 * k2 * .94 * 9 / 16 + 12 + lt2, 264 * k2 * 1.06));
+    const start = T + (R - total) / 2;
+    const baseEdge = [y2 + 13 * k2 - 6, ...LOGO.map(L => y2 + (L[3] + 3.5) * k2)];
+    bands = [baseEdge, ...LOGO.map((_, o) => LOGO.reduce((e, _, i) => [...e, e[i] + (i === o ? total - tight + shut[i] : shut[i])], [start]))];
+    bands.x0 = x2 - 24; bands.x1 = x2 + 720 * k2 + 24;
+
+    active = !live ? -1 : focused >= 0 ? focused : hover ? rowUnderPointer(top) : -1;
+    pin.style.cursor = active >= 0 && focused < 0 ? 'pointer' : '';
+    const dt = Math.min(50, now - last || 16); last = now;
+    let busy = false;
+    for (let i = 0; i < 5; i++) {
+      const goal = i === active ? 1 : 0;
+      weight[i] = calm.matches || Math.abs(goal - weight[i]) < .002 ? goal : weight[i] + (goal - weight[i]) * (1 - Math.exp(-dt / 85));
+      if (weight[i] !== goal) busy = true;
+    }
+    const opened = weight.reduce((a, b) => a + b, 0), rest = 1 - opened;
+    // Any measurement: its value in the plain logo, blended with its value in each open state.
+    const blend = (plain, open) => rest * plain + weight.reduce((sum, w, o) => sum + (w ? w * open(o) : 0), 0);
+
+    LOGO.forEach((L, i) => {
+      const s = songAt[i], key = keys[i];
+      const plainH = (L[3] - L[2] - 3) * k2, full = 712 * k2;
+      const line = blend(y2 + (L[3] - 3.5) * k2, (o) => bands[o + 1][i + 1] - lt2);
+      const openH = total - tight + shut[i] - lt2 - 10;
+      const openW = Math.min(full, openH * 16 / 9);
+      const h2 = blend(plainH, (o) => o === i ? openH : Math.min(plainH, shut[i] - lt2 - 3));
+      const right2 = x2 + L[1] * k2, left2 = blend(x2 + L[0] * k2, (o) => o === i ? Math.max(x2 + 10 * k2, right2 - openW) : x2 + L[0] * k2);
+      const width2 = blend((L[1] - L[0]) * k2, (o) => o === i ? openW : (L[1] - L[0]) * k2);
+
+      const ly = mix(mix(ly0 + i * gap0, y1 + (L[3] - 3.5) * k1, t1), line, t2);
+      const kh = mix(mix(0, (L[3] - L[2] - 3) * k1, t1), h2, t2);
+      set(rules[i], { left: mix(mix(0, x1 + 12 * k1, t1), x2 + 12 * k2, t2), top: ly, width: mix(mix(W, 696 * k1, t1), 696 * k2, t2), height: mix(mix(3, 7 * k1, t1), lt2, t2) });
+      if (!key) return;
+      const step = ease(seg(p, .17 + (4 - i) * .055, .24 + (4 - i) * .055)), film = seg(p, .58 + (4 - i) * .03, .66 + (4 - i) * .03);
+      const slant = mix(L[4] * k1, blend(L[4] * k2, (o) => o === i ? openW * .1 : L[4] * k2), t2);
+      set(key, {
+        left: mix(x1 + L[0] * k1, left2, t2), top: ly - kh, height: Math.max(0, kh), width: mix((L[1] - L[0]) * k1, width2, t2),
+        clipPath: `polygon(${slant.toFixed(2)}px 0, 100% 0, 100% 100%, 0 100%)`, borderRadius: `0 ${(L[5] * mix(k1, k2, t2)).toFixed(2)}px 0 0`,
         transform: step < 1 ? `translate(${((1 - step) * -26).toFixed(1)}px, ${((1 - step) * 12).toFixed(1)}px)` : 'none',
-        background: film >= 1 ? 'transparent' : '#000', opacity: step.toFixed(3)
+        background: film >= 1 ? 'transparent' : '#000', opacity: step.toFixed(3), pointerEvents: live ? 'auto' : 'none'
       });
-      const live = p > .88;
-      keys[si].tabIndex = live ? 0 : -1;
-      keys[si].style.pointerEvents = live ? 'auto' : 'none';
-      keys[si].setAttribute('aria-label', (front ? '播放《' : '展開《') + s.title + '》');
-      const f = s.focus ?? 50, img = keys[si].firstChild;
+      key.tabIndex = live ? 0 : -1;
+      const img = key.firstChild;
       img.style.opacity = film.toFixed(3);
-      img.style.objectPosition = '50% ' + (front ? mix(f, ph ? 45 : f + 3, t2) : f).toFixed(1) + '%';
-      const fs = ([16, 19, 26, 34][i] || 0) * clamp(W / 1200, .7, 1), fit = Math.min(Math.max(fs, 15), h2 * .8);
-      show(tags[si], ph || low || front ? 0 : seg(p, .88, .98));
-      if (!ph && !front) set(tags[si], { top: ly - fit * 1.2 - 2, fontSize: fit });
+      img.style.objectPosition = '50% ' + mix(s.focus ?? 50, 50, weight[i]).toFixed(1) + '%';
+      key.lastChild.style.opacity = weight[i].toFixed(3);
     });
 
-    // The name: fills the first screen, then settles into the header.
-    // ADV is how wide one character is in the display face, as a share of its height.
-    const f1 = ph ? Math.min((W - 2 * pad - 14) / 2 / ADV, H * .27) : Math.min((W - 2 * pad) * .205 / ADV, H * (low ? .34 : .36)), f2 = ph ? 36 : low ? 42 : 60;
-    const mw = ph ? 58 : 92, hx = pad + mw + (ph ? 12 : 20), y1 = H * (ph ? .055 : low ? .28 : .22);
+    // The name: fills the first screen, then sits beside the small logo at the logo's own height.
+    const f1 = ph ? Math.min((W - 2 * pad - 14) / 2 / ADV, H * .27) : Math.min((W - 2 * pad) * .205 / ADV, H * (low ? .34 : .36));
+    const mw = ph ? 58 : 92, f2 = ph ? 23 : 32, hx = pad + mw + (ph ? 10 : 16), ny = H * (ph ? .055 : low ? .28 : .22);
     // Two by two on a phone, one row everywhere else.
     const row2 = ph ? f1 * 1.3 : 0, wide = W - 2 * pad - f1 * ADV;
-    const x1 = (i) => pad + (ph ? (i % 2) * Math.min(wide, f1 * ADV * 1.22) : i * wide / 3), yy = (i) => y1 + (i > 1 ? row2 : 0);
+    const gx = (i) => pad + (ph ? (i % 2) * Math.min(wide, f1 * ADV * 1.22) : i * wide / 3), gy = (i) => ny + (i > 1 ? row2 : 0);
     const size = mix(f1, f2, t1);
     glyphs.forEach((n, i) => {
-      n.style.fontSize = f1.toFixed(1) + 'px';
-      n.style.transform = `translate(${mix(x1(i), hx + i * f2 * (ADV + .03), t1).toFixed(2)}px, ${mix(yy(i), (head - f2) / 2, t1).toFixed(2)}px) scale(${(size / f1).toFixed(4)})`;
+      // Once settled, use the real size rather than a scaled one, so it stays crisp.
+      const em = t1 < 1 ? f1 : f2;
+      n.style.fontSize = em.toFixed(1) + 'px';
+      n.style.transform = `translate(${mix(gx(i), hx + i * f2 * (ADV + .04), t1).toFixed(2)}px, ${mix(gy(i), (head - f2) / 2, t1).toFixed(2)}px) scale(${(size / em).toFixed(4)})`;
     });
     ruby.forEach((n, i) => {
       set(n, { fontSize: f1 * (ph ? .17 : .2), width: f1 * ADV });
-      n.style.transform = `translate(${x1(i + 2).toFixed(1)}px, ${(yy(i + 2) - f1 * (ph ? .23 : .3)).toFixed(1)}px)`;
+      n.style.transform = `translate(${gx(i + 2).toFixed(1)}px, ${(gy(i + 2) - f1 * (ph ? .23 : .3)).toFixed(1)}px)`;
       show(n, 1 - seg(p, 0, .08));
     });
     set($('mark'), { left: pad, width: mw, top: (head - mw * 268 / 720) / 2 }); show($('mark'), seg(p, .1, .18));
 
-    set($('intro'), { top: y1 + row2 + f1 * (ph ? 1.13 : 1.2) }); show($('intro'), 1 - seg(p, .01, .09));
-    set($('verse'), { top: oy + 300 * k + (ph ? 40 : low ? 14 : 36) }); show($('verse'), p > .17 ? 1 - seg(p, .6, .68) : 0);
-    [[.2, .27], [.3, .37], [.37, .44], [.44, .5]].forEach(([a, b], i) => { lines[i].style.opacity = seg(p, a, b).toFixed(3); });
+    set($('intro'), { top: ny + row2 + f1 * (ph ? 1.13 : 1.2) }); show($('intro'), 1 - seg(p, .01, .09));
+    set($('verse'), { top: y1 + 300 * k1 + (ph ? 40 : low ? 14 : 36) }); show($('verse'), p > .16 ? 1 - seg(p, .57, .65) : 0);
+    [[.18, .25], [.28, .34], [.34, .41], [.41, .47]].forEach(([a, b], i) => { lines[i].style.opacity = seg(p, a, b).toFixed(3); });
 
-    const ps = ph ? 52 : low ? 56 : 72;
-    set($('stage-play'), { left: W * (1 - rights[4]) - ps - (ph ? 16 : 32), top: H - meta - th - ps - (ph ? 14 : 28) }); show($('stage-play'), end);
-    set($('now'), { top: H - meta + (ph ? 12 : low ? 13 : 24) }); show($('now'), end);
+    // Under the logo: an instruction for the mouse, or the details of a song.
+    const latest = songAt[4];
+    if (active >= 0) tell(songAt[active]); else if (!opened) tell(latest);
+    show($('prompt'), hover ? end * clamp(1 - opened * 2) : 0);
+    show($('detail'), hover ? end * clamp(opened * 2 - 1) : end);
+    set($('prompt'), { top: B + (foot - 32) / 2 - (low ? 0 : 8) });
+    set($('detail'), ph ? { top: y2 + 300 * k2 + 34, bottom: 'auto' } : { top: 'auto', bottom: low ? 12 : 26 });
 
-    const c = rgb(five[open].colour), tint = seg(p, .6, .74);
+    const base = rgb(latest.colour), tint = seg(p, .58, .74);
+    const c = base.map((v, j) => blend(v, (o) => songAt[o] ? rgb(songAt[o].colour)[j] : v));
     stage.style.setProperty('--stage-bg', `rgb(${c.map(v => Math.round(mix(255, v, tint))).join(',')})`);
+    return busy;
   }
 
-  function fillNow() {
-    const s = five[open], l = links(s);
-    $('now-title').textContent = s.title; $('now-ref').textContent = passage(s);
-    $('now-yt').href = l.youtube; $('now-sp').href = l.spotify; $('now-am').href = l.apple;
-    document.documentElement.style.setProperty('--song', s.colour);
-  }
-  function choose(i) {
-    const apply = () => { open = i; fillNow(); draw(); };
-    if (!document.startViewTransition || calm.matches) return apply();
-    keys.forEach((n, j) => { n.style.viewTransitionName = 'key-' + j; });
-    document.startViewTransition(apply).finished.finally(() => keys.forEach(n => { n.style.viewTransitionName = ''; }));
-  }
-  $('now-yt').addEventListener('click', playHere(() => five[open]));
   $('skip').textContent = '最新詩歌：' + five[0].title;
   $('skip').href = links(five[0]).youtube;
-  $('skip').addEventListener('click', (e) => {
-    e.preventDefault();
-    scrollTo({ top: stage.offsetTop + stage.offsetHeight - pin.offsetHeight, behavior: calm.matches ? 'auto' : 'smooth' });
-  });
+  $('skip').addEventListener('click', playHere(() => five[0]));
 
   // —— Song wall ——
   const wall = $('wall');
   const chapters = new Set(SITE.songs.map(passage)).size;
   $('songs-title').replaceChildren(el('span', { className: 'nb' }, numeral(SITE.songs.length) + '首詩歌，'), el('span', { className: 'nb' }, numeral(chapters) + '段經文'));
-  let expanded = (SITE.songs[1] || SITE.songs[0]).id;
   const cards = new Map(SITE.songs.map(s => {
     const l = links(s);
     const shot = el('a', { className: 'still', href: l.youtube, target: '_blank', rel: 'noopener' }, picture(s, true), el('span', { className: 'play' }, icon('i-play')));
@@ -654,23 +685,13 @@
       a.setAttribute('aria-label', name + '：' + s.title);
       return a;
     };
-    const more = el('button', { type: 'button', className: 'open-row' });
-    more.setAttribute('aria-label', '展開《' + s.title + '》');
-    more.addEventListener('click', () => { expand(s.id); shot.focus({ preventScroll: true }); });
     const card = el('article', { className: 'song' }, shot,
-      el('div', { className: 'info' }, el('h3', { className: 'display' }, s.title), el('div', { className: 'ref' }, passage(s))),
-      el('div', { className: 'links' }, link('sp', 'Spotify', l.spotify, 'i-spotify'), link('am', 'Apple Music', l.apple, 'i-apple'), link('yt', 'YouTube', l.youtube, 'i-youtube')), more);
+      el('div', { className: 'info' }, el('h3', { className: 'display' }, s.title), el('div', { className: 'ref' }, s.book + ' ', el('span', { className: 'num' }, String(chapter(s))))),
+      el('div', { className: 'links' }, link('sp', 'Spotify', l.spotify, 'i-spotify'), link('am', 'Apple Music', l.apple, 'i-apple'), link('yt', 'YouTube', l.youtube, 'i-youtube'), el('span', { className: 'day' }, day(s.released))));
     card.style.setProperty('--c', s.colour);
+    card.style.setProperty('--n', Math.max(6, s.title.length));
     return [s.id, card];
   }));
-  function expand(id) {
-    const before = cards.get(id).getBoundingClientRect().top;
-    expanded = id;
-    cards.forEach((c, k) => c.toggleAttribute('data-open', k === id));
-    // Closing a row above would push this one off the screen; keep it in place.
-    const moved = cards.get(id).getBoundingClientRect().top - before;
-    if (phone.matches && moved) scrollBy({ top: moved, behavior: 'instant' });
-  }
   function arrange(by) {
     const list = by === 'book' ? [...SITE.songs].sort((a, b) => bookRank(a) - bookRank(b)) : SITE.songs;
     // Rows of two and three in turn; whatever is left over still fills its row.
@@ -684,15 +705,14 @@
     document.querySelectorAll('.sort button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sort === by)));
   }
   document.querySelectorAll('.sort button').forEach(b => b.addEventListener('click', () => arrange(b.dataset.sort)));
-  arrange('date'); expand(expanded);
+  arrange('date');
 
   // —— Albums ——
   $('shelf').append(...SITE.albums.map(a => {
-    const [y, m, d] = a.released.split('-').map(Number);
     return el('article', { className: 'album' },
       el('img', { src: a.cover, alt: a.alt || '', width: 1000, height: 1000, loading: 'lazy' }),
       el('div', { className: 'album-info' },
-        el('div', {}, el('h3', { className: 'display' }, a.title), el('p', {}, `${y}年${m}月${d}日`)),
+        el('div', {}, el('h3', { className: 'display' }, a.title), el('p', {}, day(a.released))),
         el('div', { className: 'btns' },
           el('a', { className: 'btn white', href: 'https://open.spotify.com/album/' + a.spotify, target: '_blank', rel: 'noopener' }, 'Spotify'),
           el('a', { className: 'btn line', href: 'https://music.apple.com/gb/album/' + a.apple, target: '_blank', rel: 'noopener' }, 'Apple Music'))));
@@ -715,7 +735,7 @@
     pen.font = css.fontWeight + ' 100px ' + css.fontFamily;
     ADV = pen.measureText('回').width / 100;
   }
-  const frame = () => { queued = false; draw(); updateBar(); };
+  const frame = (now) => { queued = false; const busy = draw(now); updateBar(); if (busy) queue(); };
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
   addEventListener('scroll', queue, { passive: true });
   calm.addEventListener('change', queue);
@@ -723,7 +743,7 @@
   addEventListener('load', queue);
   document.fonts.ready.then(() => { measure(); queue(); });
   document.fonts.addEventListener('loadingdone', () => { measure(); queue(); });
-  fillNow(); measure(); frame();
+  measure(); frame();
 })();
 </script>
 </body>

@@ -4,9 +4,9 @@
   ADDING A NEW SONG
   1. Copy the first { ... } block in `songs` below and paste it at the very top
      of the list. Newest goes first: the first five songs fill the logo at the
-     top of the home page, and the very first one is shown large.
-  2. Change the values. Only id, title, book, ref, short, colour and video are
-     needed on day one. Leave a line out if you don't have it yet.
+     top of the home page, and the very first one is the "latest song" button.
+  2. Change the values. Only id, title, book, ref, colour and video are needed
+     on day one. Leave a line out if you don't have it yet.
   Everything else (the song count, the Bible order, the buttons) updates itself.
 
   WHAT EACH LINE MEANS
@@ -16,6 +16,8 @@
     ref      chapter, or chapter and verses
     short    short form of the passage
     kind     mv | lyrics | live
+    released the day it came out on YouTube, as year-month-day
+    credits  who made it, in the order shown; add or remove roles freely
     video    the part of the YouTube link after "watch?v="
     still    16:9 picture in media/stills; without it YouTube's own is used
     focus    how far down the picture the lettering sits, 0 to 100 (50 if left out)
@@ -39,6 +41,8 @@ window.WUI4SING1 = {
       title: '放手抓緊一次',
       book: '創世記', bookEn: 'Genesis', ref: '32', short: '創 32',
       kind: 'mv',
+      released: '2026-09-03',
+      credits: { 曲: 'Moto Leung', 詞: '歐陽俊生、Moto Leung', 編: 'Moto Leung', 唱: 'Moto Leung', 導演: 'HinSoot', 題字: 'Sam Po、Valerie Tse' },
       video: 'YlfYLRLOfpM',
       still: 'media/stills/fong-sau.jpg',
       focus: 34,
@@ -52,6 +56,8 @@ window.WUI4SING1 = {
       title: '樂意被神陶造',
       book: '詩篇', bookEn: 'Psalm', ref: '139', short: '詩 139',
       kind: 'lyrics',
+      released: '2026-08-23',
+      credits: { 曲: 'Moto Leung', 詞: 'Moto Leung', 編: 'Moto Leung', 唱: 'Moto Leung', 影像: 'Yulanda Chow' },
       video: 'yy6knfQ7KUM',
       colour: '#A9B6EE',
       album: 'adolescence',
@@ -63,6 +69,8 @@ window.WUI4SING1 = {
       title: '兩個浪子的比喻',
       book: '路加福音', bookEn: 'Luke', ref: '15', short: '路 15',
       kind: 'mv',
+      released: '2026-08-06',
+      credits: { 曲: 'Moto Leung', 詞: '歐陽俊生', 編: 'Moto Leung', 唱: 'Sheren Hong', 導演: 'Yulanda Chow', 題字: 'Yulanda Chow' },
       video: '_vsztMTppbc',
       still: 'media/stills/long-zi.jpg',
       focus: 48,
@@ -76,6 +84,8 @@ window.WUI4SING1 = {
       title: '團契',
       book: '約翰一書', bookEn: '1 John', ref: '1', short: '約一 1',
       kind: 'mv',
+      released: '2026-07-23',
+      credits: { 曲: 'Moto Leung、歐陽俊生', 詞: '歐陽俊生', 編: 'Moto Leung', 唱: 'Moto Leung', 插畫: 'Rachael Chan' },
       video: 'B4QuXCp9MXA',
       focus: 26,
       colour: '#F2BC45',
@@ -88,6 +98,8 @@ window.WUI4SING1 = {
       title: '親密關係',
       book: '羅馬書', bookEn: 'Romans', ref: '5', short: '羅 5',
       kind: 'live',
+      released: '2026-07-09',
+      credits: { 曲: 'Moto Leung', 詞: '歐陽俊生', 編: 'wui4sing1 Band', 唱: 'Sheren Hong', 題字: 'Sam Po' },
       video: 'w6qlZhH4OTo',
       still: 'media/stills/can-mat.jpg',
       colour: '#CFD3D2',
@@ -100,6 +112,8 @@ window.WUI4SING1 = {
       title: '跌倒',
       book: '詩篇', bookEn: 'Psalm', ref: '56', short: '詩 56',
       kind: 'mv',
+      released: '2026-06-26',
+      credits: { 曲: 'Moto Leung、歐陽俊生', 詞: '歐陽俊生', 編: 'Moto Leung', 唱: 'YIN YEUNG', 動畫: 'Jason Tung' },
       video: '_c0CkrYXiIc',
       still: 'media/stills/dit-dou.jpg',
       colour: '#F4A66C',
@@ -112,6 +126,8 @@ window.WUI4SING1 = {
       title: '曝光',
       book: '哥林多前書', bookEn: '1 Corinthians', ref: '2', short: '林前 2',
       kind: 'live',
+      released: '2026-06-11',
+      credits: { 曲: 'Moto Leung', 詞: '歐陽俊生', 編: 'wui4sing1 Band', 唱: 'Moto Leung', 題字: 'Sam Po' },
       video: 'NOKQbpjJ2SI',
       still: 'media/stills/bou-gwong.jpg',
       colour: '#8FD0B8',
@@ -124,6 +140,8 @@ window.WUI4SING1 = {
       title: '以馬忤斯',
       book: '路加福音', bookEn: 'Luke', ref: '24:13–16', short: '路 24',
       kind: 'live',
+      released: '2026-02-18',
+      credits: { 曲: 'Moto Leung', 詞: '歐陽俊生', 編: 'wui4sing1 Band', 唱: 'Moto Leung', 題字: 'Sam Po' },
       video: 'Wj-O20vY3GY',
       still: 'media/stills/emmaus.jpg',
       focus: 16,
@@ -137,6 +155,8 @@ window.WUI4SING1 = {
       title: '光源',
       book: '創世記', bookEn: 'Genesis', ref: '1', short: '創 1',
       kind: 'mv',
+      released: '2026-02-16',
+      credits: { 曲: '歐陽俊生、Moto Leung', 詞: '歐陽俊生', 編: 'Moto Leung', 唱: 'Moto Leung', 影像: 'Yulanda Chow', 題字: '心' },
       video: 'desTmeeLZAQ',
       colour: '#A9C3CB',
       album: 'faithful',
@@ -148,6 +168,8 @@ window.WUI4SING1 = {
       title: '復甦',
       book: '以西結書', bookEn: 'Ezekiel', ref: '37:7–10', short: '結 37',
       kind: 'mv',
+      released: '2026-01-01',
+      credits: { 曲: 'Moto Leung', 詞: '歐陽俊生', 編: 'Moto Leung', 唱: 'Moto Leung', 動畫: 'Valerie Tse' },
       video: '9UQqpZN0M24',
       colour: '#ECECE6',
       album: 'faithful',
@@ -159,6 +181,8 @@ window.WUI4SING1 = {
       title: '十二月的牧羊人',
       book: '路加福音', bookEn: 'Luke', ref: '2', short: '路 2',
       kind: 'live',
+      released: '2025-12-14',
+      credits: { 曲: 'Moto Leung、歐陽俊生', 詞: '歐陽俊生', 編: 'wui4sing1 Band', 唱: 'Sheren Hong', 題字: 'Sam Po' },
       video: 'XaLVCyAlKtI',
       still: 'media/stills/shepherd.jpg',
       focus: 28,
@@ -172,6 +196,8 @@ window.WUI4SING1 = {
       title: '詩想',
       book: '詩篇', bookEn: 'Psalm', ref: '119:54', short: '詩 119',
       kind: 'mv',
+      released: '2025-11-19',
+      credits: { 曲: 'Moto Leung', 詞: '歐陽俊生', 編: 'Moto Leung、Elijah Choi', 唱: 'Elijah Choi', 導演: 'Yulanda Chow', 題字: 'Yulanda Chow' },
       video: '3DXzTrqY4xs',
       still: 'media/stills/si-soeng.jpg',
       colour: '#F3C433',
@@ -184,6 +210,8 @@ window.WUI4SING1 = {
       title: '等後',
       book: '耶利米哀歌', bookEn: 'Lamentations', ref: '3:25–26', short: '哀 3',
       kind: 'lyrics',
+      released: '2025-08-19',
+      credits: { 曲: '歐陽俊生、Moto Leung', 詞: '歐陽俊生', 編: 'Moto Leung', 唱: 'Moto Leung', 影像: 'Sam Po' },
       video: '0E8PlXmr3f4',
       colour: '#93A5EA',
       album: 'faithful',
