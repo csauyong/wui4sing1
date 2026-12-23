@@ -104,6 +104,8 @@
   .intro{left:var(--pad);right:var(--pad);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px}
   .intro p{font-size:28px;font-weight:500}
   .rule{background:var(--ink)}
+  .veil{inset:0;z-index:2;background:var(--stage-bg,#fff);opacity:0;visibility:hidden;pointer-events:none}
+  .stage-nav{z-index:3}
   .hint{left:0;right:0;bottom:min(16px,1.6svh);text-align:center;font-size:15px;line-height:20px;color:#6b6b6b}
   .hint svg{width:11px;height:14px;margin-left:8px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;animation:nudge 2.4s ease-in-out 6}
   @keyframes nudge{50%{transform:translateY(4px)}}
@@ -134,10 +136,11 @@
   @media (max-width:760px){
     .intro{gap:12px 20px}
     .intro p{font-size:20px}
-    .verse{font-size:23px}
+    .verse{font-size:min(23px,5.7vw);line-height:1.6}
   }
   @media (max-height:560px) and (min-width:761px){
-    .verse{font-size:24px;line-height:1.4}
+    .verse{font-size:21px;line-height:1.35}
+    .verse cite{padding-top:3px;font-size:14px}
     .intro p{font-size:22px}
     .hint{bottom:3px;font-size:13px;line-height:16px}
     .detail h2{font-size:27px}
@@ -356,6 +359,13 @@
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition-duration:1ms !important;transition-delay:0s !important;animation-duration:1ms !important}
+    /* Fades are kept: without them the page seems to jump. */
+    .bar{transform:none;opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s !important}
+    .bar[data-shown="true"]{opacity:1;visibility:visible;transition:opacity .25s !important}
+    .albums{transition:background-color .5s !important}
+    .album,.album[data-on]{transition:opacity .35s !important}
+    .sleeve,.sleeve.down{transition:opacity .4s !important}
+    .sleeve.down{transform:perspective(2200px);visibility:visible;opacity:0}
   }
 </style>
 </head>
@@ -401,6 +411,7 @@
     </h1>
     <div class="tune" id="tune" aria-hidden="true"></div>
     <svg class="mark" id="mark" viewBox="0 0 720 268" aria-hidden="true"><use href="#logo"/></svg>
+    <div class="veil" id="veil"></div>
     <nav class="stage-nav" aria-label="主選單">
       <a href="#songs">詩歌</a><a href="#albums">專輯</a><a href="#about">我們</a><a href="#contact">奉獻及聯絡</a>
     </nav>
@@ -409,7 +420,7 @@
     </div>
     <p class="hint" id="hint">向下捲動，慢慢探索<svg viewBox="0 0 14 18" aria-hidden="true"><path d="M7.2 1.4C6.5 6 7.7 10.600 6.900 15.800M1.900 11.300c1.700 1.300 3.700 2.800 5 5 .9-2.200 2.900-3.800 5.200-4.900"/></svg></p>
     <blockquote class="verse" id="verse" style="margin:0">
-      <span>「在曠野有人聲喊著說：</span><br><span>預備主的道，</span><span>修直祂的路。」</span>
+      <span>有聲音呼喊着：</span><br><span>「要在曠野為耶和華預備道路，</span><br><span>在沙漠為我們的上帝修直大道。」</span>
       <cite>以賽亞書 40:3</cite>
     </blockquote>
     <p class="prompt" id="prompt">將滑鼠移到琴鍵上，展開詩歌</p>
@@ -584,11 +595,15 @@
   const set = (n, s) => { for (const k in s) n.style[k] = typeof s[k] === 'number' ? s[k].toFixed(2) + 'px' : s[k]; };
   const show = (n, o) => { n.style.opacity = o.toFixed(3); n.style.visibility = o > 0.01 ? 'visible' : 'hidden'; };
 
+  const CUTS = [.16, .62], FADE = .11;
+  let raw = 0;
   function progress() {
     const run = stage.offsetHeight - pin.offsetHeight;
     const p = clamp(-stage.getBoundingClientRect().top / Math.max(1, run));
-    // With reduced motion the three pictures change without anything moving.
-    return calm.matches ? (p < .12 ? 0 : p < .62 ? .52 : 1) : p;
+    // With reduced motion nothing slides or grows: the three pictures stand still,
+    // and each fades into the next as the page scrolls (see the veil in draw).
+    raw = p;
+    return calm.matches ? (p < CUTS[0] ? 0 : p < CUTS[1] ? .52 : 1) : p;
   }
 
   // —— Opening a key with the mouse ——
@@ -800,7 +815,7 @@
     let busy = false;
     for (let i = 0; i < 5; i++) {
       const goal = i === active ? 1 : 0;
-      weight[i] = calm.matches || Math.abs(goal - weight[i]) < .002 ? goal : weight[i] + (goal - weight[i]) * (1 - Math.exp(-dt / 85));
+      weight[i] = Math.abs(goal - weight[i]) < .002 ? goal : weight[i] + (goal - weight[i]) * (1 - Math.exp(-dt / 85));
       if (weight[i] !== goal) busy = true;
     }
     const opened = weight.reduce((a, b) => a + b, 0), rest = 1 - opened;
@@ -874,8 +889,9 @@
     set($('prompt'), { top: B + (foot - 32) / 2 - (low ? 0 : 8) });
     set($('detail'), { bottom: low ? 12 : 26 });
 
-    const base = rgb(latest.colour), tint = seg(p, .58, .74);
+    const base = rgb(latest.colour), tint = calm.matches ? seg(raw, .55, .69) : seg(p, .58, .74);
     const c = base.map((v, j) => blend(v, (o) => songAt[o] ? rgb(songAt[o].colour)[j] : v));
+    show($('veil'), calm.matches ? 1 - Math.min(...CUTS.map(c => ease(clamp(Math.abs(raw - c) / FADE)))) : 0);
     stage.style.setProperty('--stage-bg', `rgb(${c.map(v => Math.round(mix(255, v, tint))).join(',')})`);
     return busy;
   }
