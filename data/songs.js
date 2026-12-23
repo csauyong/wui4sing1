@@ -26,6 +26,10 @@
     album    id of the album it belongs to
     spotify  the part of the Spotify song link after "/track/"
     apple    the number at the end of the Apple Music song link
+
+  ALBUMS are at the bottom of this file and work the same way. `kind` is what the
+  website calls it, such as 'EP'; leave it out and it says 專輯. `colour` is the
+  background behind the cover; pick one the cover stands out against.
 */
 window.WUI4SING1 = {
   artist: {
@@ -228,6 +232,7 @@ window.WUI4SING1 = {
       released: '2026-09-15',
       cover: 'media/covers/adolescence.jpg',
       alt: '藍底上一個貼着星星和愛心貼紙的薯仔',
+      colour: '#FFD452',
       spotify: '7GKhGsdPUnYm7aeVsSltRx',
       apple: '6809076404'
     },
@@ -237,15 +242,18 @@ window.WUI4SING1 = {
       released: '2026-09-29',
       cover: 'media/covers/spring-onion.jpg',
       alt: '藍底上一束貼着星星貼紙的青蔥',
+      colour: '#BFE36B',
       spotify: '61S0KqH2T78d6CffV2HOh2',
       apple: '6810215668'
     },
     {
       id: 'manger-to-tomb',
       title: '從馬槽到空墓',
+      kind: 'EP',
       released: '2026-04-05',
       cover: 'media/covers/manger-to-tomb.jpg',
       alt: '粉彩色的屋形與圓形構圖',
+      colour: '#FBCFC0',
       spotify: '3nXFriEz9hTGFgu4JNZQ57',
       apple: '1889628376'
     },
@@ -255,6 +263,7 @@ window.WUI4SING1 = {
       released: '2026-02-06',
       cover: 'media/covers/faithful.jpg',
       alt: '灰色布面書封，中間開了一個方窗',
+      colour: '#B4C4F0',
       spotify: '7bxmI8uprqqGav1NPO7AIv',
       apple: '1876668972'
     }
