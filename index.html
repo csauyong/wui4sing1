@@ -132,11 +132,13 @@
   .credits dt,.credits dd{display:inline;margin:0}
   .credits dt{padding-right:7px}
   .credits dd{font-weight:700}
-  @media (max-width:1000px){.stage-nav{display:none}}
   @media (max-width:760px){
     .intro{gap:12px 20px}
     .intro p{font-size:20px}
     .verse{font-size:min(23px,5.7vw);line-height:1.6}
+    /* Lines up with .bar below, which takes over once the opening is past. */
+    .stage-nav{top:0;height:50px;align-items:center;gap:14px;font-size:16px}
+    .stage-nav span{display:none}
   }
   @media (max-height:560px) and (min-width:761px){
     .verse{font-size:21px;line-height:1.35}
@@ -166,8 +168,9 @@
   .bar [aria-current="true"]{text-decoration:underline !important;text-decoration-thickness:3px !important;text-underline-offset:6px}
   @media (max-width:760px){
     .bar{height:54px}
-    .bar .home span{display:none}
-    .bar nav{gap:20px;font-size:17px}
+    .bar .home{gap:8px;font-size:18px;letter-spacing:.04em}
+    .bar .home svg{width:48px}
+    .bar nav{gap:14px;font-size:16px}
   }
 
   /* —— Songs —— */
@@ -356,6 +359,8 @@
     .player .btn{font-size:16px;padding:0 6px}
   }
 
+  @media (max-width:349px){.stage-nav,.bar nav{gap:9px;font-size:15px} .bar .home span{display:none}}
+
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition-duration:1ms !important;transition-delay:0s !important;animation-duration:1ms !important}
@@ -413,7 +418,7 @@
     <svg class="mark" id="mark" viewBox="0 0 720 268" aria-hidden="true"><use href="#logo"/></svg>
     <div class="veil" id="veil"></div>
     <nav class="stage-nav" aria-label="主選單">
-      <a href="#songs">詩歌</a><a href="#albums">專輯</a><a href="#about">我們</a><a href="#contact">奉獻及聯絡</a>
+      <a href="#songs">詩歌</a><a href="#albums">專輯</a><a href="#about">我們</a><a href="#contact">奉獻<span>及聯絡</span></a>
     </nav>
     <div class="intro" id="intro">
       <p>在倫敦寫的廣東話詩歌</p>
@@ -596,6 +601,7 @@
   const show = (n, o) => { n.style.opacity = o.toFixed(3); n.style.visibility = o > 0.01 ? 'visible' : 'hidden'; };
 
   const CUTS = [.16, .62], FADE = .11;
+  const stageNav = document.querySelector('.stage-nav');
   let raw = 0;
   function progress() {
     const run = stage.offsetHeight - pin.offsetHeight;
@@ -793,7 +799,7 @@
     // Second: the logo, with room for the verse. Third: the logo larger, holding the videos.
     const k1 = Math.min(ph ? W * .84 : Math.min(980, W * .6), low ? H * .85 : H * 1.02) / 720;
     const x1 = (W - 720 * k1) / 2, y1 = H * (ph ? .25 : low ? .17 : .16);
-    const head = ph ? 62 : low ? 58 : 80, foot = !hover ? (low ? 14 : 24) : low ? 72 : 104;
+    const head = ph ? 50 : low ? 58 : 80, foot = !hover ? (low ? 14 : 24) : low ? 72 : 104;
     const T = head + (low ? 2 : 10), B = H - foot, R = B - T;
     const k2 = ph ? W * .92 / 720 : Math.min(W * .76, 1240, R * .84 / 260 * 720) / 720;
     const x2 = (W - 720 * k2) / 2, y2 = T + (R - 260 * k2) / 2 - 13 * k2;
@@ -859,7 +865,7 @@
 
     // The name: fills the first screen, then sits beside the small logo at the logo's own height.
     const f1 = ph ? (W - 2 * pad) * .232 / ADV : Math.min((W - 2 * pad) * .178 / ADV, H * (low ? .31 : .29));
-    const mw = ph ? 58 : 92, f2 = ph ? 23 : 32, hx = pad + mw + (ph ? 10 : 16), ny = H * (ph ? .2 : low ? .28 : .235);
+    const mw = ph ? 48 : 92, f2 = W < 350 ? 14 : ph ? 18 : 32, hx = pad + mw + (ph ? 8 : 16), ny = H * (ph ? .2 : low ? .28 : .235);
     // Two by two on a phone, one row everywhere else.
     const wide = W - 2 * pad - f1 * ADV;
     const gx = (i) => pad + i * wide / 3;
@@ -876,6 +882,8 @@
       show(n, 1 - seg(p, .004, .03));
     });
     set($('mark'), { left: pad, width: mw, top: (head - mw * 268 / 720) / 2 }); show($('mark'), seg(p, .1, .18));
+    // On a small screen the first picture is kept clear, and the menu joins on the first scroll.
+    show(stageNav, W > 1000 ? 1 : seg(calm.matches ? raw : p, .1, .2));
 
     set($('intro'), { top: ny + f1 * (ph ? 1.45 : 1.2) }); show($('intro'), 1 - seg(p, .004, .032)); show($('hint'), 1 - seg(p, .01, .05));
     set($('verse'), { top: y1 + 300 * k1 + (ph ? 40 : low ? 14 : 36) }); show($('verse'), p > .16 ? 1 - seg(p, .57, .65) : 0);
@@ -987,7 +995,8 @@
   // —— Bar ——
   const bar = $('bar'), barLinks = [...bar.querySelectorAll('nav a')], places = barLinks.map(a => document.querySelector(a.hash));
   function updateBar() {
-    const on = stage.getBoundingClientRect().bottom < 80;
+    // On a phone it takes over as soon as the opening scrolls away, so the menu never goes missing.
+    const on = stage.getBoundingClientRect().bottom < (innerWidth <= 760 ? innerHeight - 24 : 80);
     if ((bar.dataset.shown === 'true') !== on) { bar.dataset.shown = on; bar.inert = !on; }
     document.documentElement.classList.toggle('at-end', $('contact').getBoundingClientRect().top < innerHeight * .9);
     let here = -1;
