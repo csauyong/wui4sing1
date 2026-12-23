@@ -205,40 +205,40 @@
     /* Phone: each song is a key in its own colour, title set vertically and
        sides alternating. Every key sticks under the bar while the next one
        slides over it, so the songs pile up as you scroll. */
-    .songs{padding:56px 0 0}
-    .songs-head{margin:0 var(--pad) 30px;gap:18px}
+    .songs{--edge:2.5px;padding:76px 0 0}
+    .songs-head{margin:0 var(--pad) 48px;gap:28px}
     .songs-head h2{font-size:34px}
     .sort{width:100%}
     .wall{display:block}
     .song{
-      --slant:polygon(0 38px,112px 0,100% 0,100% 100%,0 100%);
+      --slant:polygon(0 38px,128px 0,100% 0,100% 100%,0 100%);
       position:sticky;top:54px;
-      display:grid;grid-template-columns:92px minmax(0,1fr);grid-template-areas:"info still" "links links";gap:0;
-      margin-top:-38px;padding:44px 0 46px;
+      display:grid;grid-template-columns:108px minmax(0,1fr);grid-template-areas:"info still" "links links";gap:0;
+      margin-top:-38px;padding:62px 0 72px;
       background:var(--ink);clip-path:var(--slant);border-radius:0 28px 0 0;
     }
     .song:first-child{margin-top:0}
-    .song::before{content:"";position:absolute;inset:var(--line) 0 0;background:var(--c);clip-path:var(--slant);border-radius:inherit}
+    .song::before{content:"";position:absolute;inset:var(--edge) 0 0;background:var(--c);clip-path:var(--slant);border-radius:inherit}
     .song > *{position:relative}
-    .song .still{grid-area:still;height:214px;aspect-ratio:auto;margin-top:8px;clip-path:polygon(30px 0,100% 0,100% 100%,0 100%);background:none}
-    .song .info{grid-area:info;display:flex;flex-direction:column;align-items:center;justify-content:center;writing-mode:vertical-rl;padding:16px 0 0;height:222px}
+    .song .still{grid-area:still;height:188px;aspect-ratio:auto;margin-top:21px;clip-path:polygon(30px 0,100% 0,100% 100%,0 100%);background:none}
+    .song .info{grid-area:info;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;writing-mode:vertical-rl;padding:16px 0 0;height:222px}
     .song h3{font-size:min(33px,calc(202px / var(--n)));line-height:1.3;align-self:flex-start;white-space:nowrap}
     .song .ref{font-size:16px;line-height:1.6;align-self:flex-start;white-space:nowrap}
     .song .num{text-combine-upright:all;margin-top:3px}
-    .song .links{grid-area:links;align-items:center;margin:0;padding:6px 14px 0 10px}
+    .song .links{grid-area:links;align-items:center;gap:6px;margin:0;padding:20px 20px 0 12px}
     .song .day{display:block;margin-left:auto;font-size:16px}
     .song .links a:hover{background:none}
     .song .links svg{width:28px;height:28px}
     .still .play{opacity:1;transform:none;right:14px;bottom:14px;width:46px;height:46px}
     .song:nth-child(even){
-      --slant:polygon(0 0,calc(100% - 112px) 0,100% 38px,100% 100%,0 100%);
-      grid-template-columns:minmax(0,1fr) 92px;grid-template-areas:"still info" "links links";border-radius:28px 0 0 0;
+      --slant:polygon(0 0,calc(100% - 128px) 0,100% 38px,100% 100%,0 100%);
+      grid-template-columns:minmax(0,1fr) 108px;grid-template-areas:"still info" "links links";border-radius:28px 0 0 0;
     }
     .song:nth-child(even) .still{clip-path:polygon(0 0,calc(100% - 30px) 0,100% 100%,0 100%)}
     .song:nth-child(even) .play{right:auto;left:14px}
-    .song:nth-child(even) .links{flex-direction:row-reverse;padding:6px 10px 0 20px}
+    .song:nth-child(even) .links{flex-direction:row-reverse;padding:20px 12px 0 20px}
     .song:nth-child(even) .day{margin:0 auto 0 0}
-    .song:last-child{padding-bottom:16px}
+    .song:last-child{padding-bottom:36px}
   }
   @media (max-width:760px) and (prefers-reduced-motion:reduce){.song{position:relative;top:0}}
 
@@ -773,7 +773,7 @@
     const t1 = ease(seg(p, 0, .16)), t2 = ease(seg(p, .6, .86)), live = p > .88, end = seg(p, .86, .96);
 
     // First picture: five lines across the screen, clear of the words above them.
-    const ly0 = H * (ph ? .79 : low ? .8 : .72), gap0 = ph ? 16 : low ? 9 : 22;
+    const ly0 = H * (ph ? .64 : low ? .8 : .72), gap0 = ph ? 17 : low ? 9 : 22;
     // Second: the logo, with room for the verse. Third: the logo larger, holding the videos.
     const k1 = Math.min(ph ? W * .84 : Math.min(980, W * .6), low ? H * .85 : H * 1.02) / 720;
     const x1 = (W - 720 * k1) / 2, y1 = H * (ph ? .25 : low ? .17 : .16);
@@ -842,26 +842,26 @@
     dance(); strikeUp();
 
     // The name: fills the first screen, then sits beside the small logo at the logo's own height.
-    const f1 = ph ? Math.min((W - 2 * pad - 14) / 2 / ADV, H * .27) : Math.min((W - 2 * pad) * .205 / ADV, H * (low ? .34 : .335));
-    const mw = ph ? 58 : 92, f2 = ph ? 23 : 32, hx = pad + mw + (ph ? 10 : 16), ny = H * (ph ? .055 : low ? .28 : .21);
+    const f1 = ph ? (W - 2 * pad) * .232 / ADV : Math.min((W - 2 * pad) * .205 / ADV, H * (low ? .34 : .335));
+    const mw = ph ? 58 : 92, f2 = ph ? 23 : 32, hx = pad + mw + (ph ? 10 : 16), ny = H * (ph ? .2 : low ? .28 : .21);
     // Two by two on a phone, one row everywhere else.
-    const row2 = ph ? f1 * 1.3 : 0, wide = W - 2 * pad - f1 * ADV;
-    const gx = (i) => pad + (ph ? (i % 2) * Math.min(wide, f1 * ADV * 1.22) : i * wide / 3), gy = (i) => ny + (i > 1 ? row2 : 0);
+    const wide = W - 2 * pad - f1 * ADV;
+    const gx = (i) => pad + i * wide / 3;
     const size = mix(f1, f2, t1);
     glyphs.forEach((n, i) => {
       // Once settled, use the real size rather than a scaled one, so it stays crisp.
       const em = t1 < 1 ? f1 : f2;
       n.style.fontSize = em.toFixed(1) + 'px';
-      n.style.transform = `translate(${mix(gx(i), hx + i * f2 * (ADV + .04), t1).toFixed(2)}px, ${mix(gy(i), (head - f2) / 2, t1).toFixed(2)}px) scale(${(size / em).toFixed(4)})`;
+      n.style.transform = `translate(${mix(gx(i), hx + i * f2 * (ADV + .04), t1).toFixed(2)}px, ${mix(ny, (head - f2) / 2, t1).toFixed(2)}px) scale(${(size / em).toFixed(4)})`;
     });
     ruby.forEach((n, i) => {
-      set(n, { fontSize: f1 * (ph ? .17 : .2), width: f1 * ADV });
-      n.style.transform = `translate(${gx(i + 2).toFixed(1)}px, ${(gy(i + 2) - f1 * (ph ? .23 : .3)).toFixed(1)}px)`;
-      show(n, 1 - seg(p, 0, .08));
+      set(n, { fontSize: f1 * (ph ? .25 : .2), width: f1 * ADV });
+      n.style.transform = `translate(${gx(i + 2).toFixed(1)}px, ${(ny - f1 * (ph ? .34 : .3)).toFixed(1)}px)`;
+      show(n, 1 - seg(p, .004, .03));
     });
     set($('mark'), { left: pad, width: mw, top: (head - mw * 268 / 720) / 2 }); show($('mark'), seg(p, .1, .18));
 
-    set($('intro'), { top: ny + row2 + f1 * (ph ? 1.13 : 1.2) }); show($('intro'), 1 - seg(p, .004, .032)); show($('hint'), 1 - seg(p, .01, .05));
+    set($('intro'), { top: ny + f1 * (ph ? 1.45 : 1.2) }); show($('intro'), 1 - seg(p, .004, .032)); show($('hint'), 1 - seg(p, .01, .05));
     set($('verse'), { top: y1 + 300 * k1 + (ph ? 40 : low ? 14 : 36) }); show($('verse'), p > .16 ? 1 - seg(p, .57, .65) : 0);
     [[.18, .25], [.28, .34], [.34, .41], [.41, .47]].forEach(([a, b], i) => { lines[i].style.opacity = seg(p, a, b).toFixed(3); });
 
