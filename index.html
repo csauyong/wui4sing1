@@ -318,9 +318,10 @@
   /* —— Footer —— */
   .foot{background:var(--ink);color:var(--paper);padding:40px 0 40px}
   .foot :focus-visible{outline-color:var(--paper);outline-offset:-4px}
-  .foot .big{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 clamp(18px,2.2vw,34px);padding:26px var(--pad);border-bottom:4px solid var(--paper);text-decoration:none;font-size:clamp(28px,4.2vw,66px);line-height:1.25}
+  .foot .big{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 clamp(18px,2.2vw,34px);padding:22px var(--pad);border-bottom:4px solid var(--paper);text-decoration:none;font-size:clamp(26px,3vw,46px);line-height:1.25}
   .foot .big > svg{width:1.05em;height:1.05em}
   .foot .big .btn{font-family:var(--text)}
+  @media (min-width:761px){.foot .big .btn{min-height:44px;padding:0 20px;font-size:16px}}
   .foot .big .btn svg{margin:0 -6px 0 6px}
   .foot .big:hover{background:var(--song);color:var(--ink)}
   .foot .big:hover .btn{background:var(--ink);color:var(--paper);transform:none}
@@ -842,8 +843,8 @@
     dance(); strikeUp();
 
     // The name: fills the first screen, then sits beside the small logo at the logo's own height.
-    const f1 = ph ? (W - 2 * pad) * .232 / ADV : Math.min((W - 2 * pad) * .205 / ADV, H * (low ? .34 : .335));
-    const mw = ph ? 58 : 92, f2 = ph ? 23 : 32, hx = pad + mw + (ph ? 10 : 16), ny = H * (ph ? .2 : low ? .28 : .21);
+    const f1 = ph ? (W - 2 * pad) * .232 / ADV : Math.min((W - 2 * pad) * .178 / ADV, H * (low ? .31 : .29));
+    const mw = ph ? 58 : 92, f2 = ph ? 23 : 32, hx = pad + mw + (ph ? 10 : 16), ny = H * (ph ? .2 : low ? .28 : .235);
     // Two by two on a phone, one row everywhere else.
     const wide = W - 2 * pad - f1 * ADV;
     const gx = (i) => pad + i * wide / 3;
