@@ -240,7 +240,7 @@
 
   /* —— Albums: sleeves standing in a row; scrolling makes the front one fall forward to show the next —— */
   .albums{
-    --bar:60px;--step:42svh;
+    --bar:60px;--step:75svh; /* --step: how far to scroll for each flip */
     height:calc(100svh - var(--bar) + var(--step) * (var(--n,4) - .8));
     background:var(--album-bg,#FFD452);border-top:var(--line) solid var(--ink);border-bottom:var(--line) solid var(--ink);
     transition:background-color .5s;
@@ -287,7 +287,7 @@
     .album .idea{font-size:17px;line-height:1.6;padding:12px 0 0}
   }
   @media (max-width:760px){
-    .albums{--bar:54px;--step:38svh}
+    .albums{--bar:54px;--step:65svh}
     .flipper{--size:clamp(170px,min(100vw - 40px,100svh - 346px),460px);--peek:12px;align-content:center;grid-template-columns:minmax(0,1fr)}
     .crate{width:var(--size);margin:0 auto}
     .album-side{min-height:0;padding-top:20px}
