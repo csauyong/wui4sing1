@@ -60,6 +60,10 @@
     font-family:var(--text);font-size:18px;line-height:1.5;
     -webkit-font-smoothing:antialiased;
   }
+  main{background:var(--paper)}
+  /* Safari on iPhone paints the space behind its toolbar in the page's background
+     colour, so at the footer that colour becomes the footer's. */
+  html.at-end,html.at-end body{background:var(--ink)}
   h1,h2,h3,p{margin:0}
   img{display:block;max-width:100%;height:auto}
   a{color:inherit}
@@ -968,6 +972,7 @@
   function updateBar() {
     const on = stage.getBoundingClientRect().bottom < 80;
     if ((bar.dataset.shown === 'true') !== on) { bar.dataset.shown = on; bar.inert = !on; }
+    document.documentElement.classList.toggle('at-end', $('contact').getBoundingClientRect().top < innerHeight * .9);
     let here = -1;
     places.forEach((s, i) => { if (s.getBoundingClientRect().top <= innerHeight * .45) here = i; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) here = places.length - 1;
