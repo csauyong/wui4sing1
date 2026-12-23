@@ -100,7 +100,11 @@
   .intro{left:var(--pad);right:var(--pad);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px}
   .intro p{font-size:28px;font-weight:500}
   .rule{background:var(--ink)}
-  .tune{z-index:1;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
+  .hint{left:0;right:0;bottom:min(16px,1.6svh);text-align:center;font-size:15px;line-height:20px;color:#6b6b6b}
+  .hint svg{width:11px;height:14px;margin-left:8px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;animation:nudge 2.4s ease-in-out 6}
+  @keyframes nudge{50%{transform:translateY(4px)}}
+  .tune{z-index:1;inset:0;pointer-events:none;fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
+  .tune svg{position:absolute;left:0;top:0;overflow:visible;will-change:transform}
   .tune .head,.tune .pupil{fill:var(--ink)}
   .tune .eye{fill:var(--paper);stroke:none}
   .tune .pupil{stroke:none}
@@ -131,6 +135,7 @@
   @media (max-height:560px) and (min-width:761px){
     .verse{font-size:24px;line-height:1.4}
     .intro p{font-size:22px}
+    .hint{bottom:3px;font-size:13px;line-height:16px}
     .detail h2{font-size:27px}
     .detail .when,.credits{font-size:15px}
     .prompt{font-size:18px}
@@ -385,15 +390,15 @@
       <span aria-hidden="true">曠</span><span aria-hidden="true">野</span><span aria-hidden="true">回</span><span aria-hidden="true">聲</span>
       <span class="jp" aria-hidden="true">wui4</span><span class="jp" aria-hidden="true">sing1</span>
     </h1>
-    <svg class="tune" id="tune" aria-hidden="true"></svg>
+    <div class="tune" id="tune" aria-hidden="true"></div>
     <svg class="mark" id="mark" viewBox="0 0 720 268" aria-hidden="true"><use href="#logo"/></svg>
     <nav class="stage-nav" aria-label="主選單">
       <a href="#songs">詩歌</a><a href="#albums">專輯</a><a href="#about">我們</a><a href="#contact">奉獻及聯絡</a>
     </nav>
     <div class="intro" id="intro">
       <p>在倫敦寫的廣東話詩歌</p>
-      <a class="btn" id="skip" href="https://www.youtube.com/@wui4sing1">最新詩歌</a>
     </div>
+    <p class="hint" id="hint">向下捲動，慢慢探索<svg viewBox="0 0 14 18" aria-hidden="true"><path d="M7.2 1.4C6.5 6 7.7 10.600 6.900 15.800M1.900 11.300c1.700 1.300 3.700 2.800 5 5 .9-2.200 2.900-3.800 5.200-4.900"/></svg></p>
     <blockquote class="verse" id="verse" style="margin:0">
       <span>「在曠野有聲音呼喊着：</span><br><span>預備主的道，</span><span>修直他的路。」</span>
       <cite>馬太福音 3:3</cite>
@@ -614,7 +619,8 @@
   const JOURNEY = [[0, [[.4, 1500], [.78, 1100]]], [4200, [[.5, 1300]]], [7000, [[.55, 1000]]], [9400, []]];
   const svg = (tag, props = {}, ...kids) => { const n = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in props) n.setAttribute(k, props[k]); n.append(...kids); return n; };
   const chance = (n) => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
-  const put = (n, props) => { for (const k in props) n.setAttribute(k, props[k]); };
+  // Only touch what has changed, to keep the walking smooth.
+  const put = (n, props) => { n.kept ??= {}; for (const k in props) if (n.kept[k] !== props[k]) n.setAttribute(k, n.kept[k] = props[k]); };
   const f1d = (v) => v.toFixed(1);
 
   // Every line is drawn three times, each a little different, and shown in turn, so
@@ -636,16 +642,15 @@
     const n = { takes: [0, 1, 2].map(k => drawn(i, k)), take: -1, legs: svg('path', { 'stroke-width': 1.9 }), stem: svg('path', { 'stroke-width': 1.9 }),
       head: svg('path', { class: 'head', 'stroke-width': 1 }), eyes: [0, 1].map(() => [svg('ellipse', { class: 'eye' }), svg('circle', { class: 'pupil', r: 1.35 })]) };
     n.body = svg('g', {}, n.stem, n.head, ...n.eyes.flat());
-    n.all = svg('g', {}, n.legs, n.body);
+    n.all = svg('svg', { viewBox: '-20 -40 40 64' }, n.legs, n.body);
     return n;
   });
   $('tune').append(...notes.map(n => n.all));
 
-  let staff = null, began = 0, dancing = false, tick = -1, ready = 0;
+  let staff = null, began = 0, dancing = false, ready = 0;
   function dance(now = performance.now()) {
     const { top, low, gap, W, pad, away, fade } = staff, still = calm.matches;
-    // Twelve pictures a second, as in hand-drawn animation.
-    const t = still ? 1e7 : began ? Math.floor((now - began) / 83) * 83 : 0, space = (low - top) / 4;
+    const t = still ? 1e7 : began ? now - began : 0, space = (low - top) / 4;
     const x0 = pad + gap * 1.2, room = TUNE.map(n => .7 + n[1] * .7), all = room.slice(0, 7).reduce((a, b) => a + b, 0);
     const at = TUNE.map((_, i) => x0 + room.slice(0, i).reduce((a, b) => a + b, 0) / all * (W - pad - gap * 2 - x0));
     // The ground rises and falls with the tune.
@@ -667,7 +672,7 @@
     // From the middle outwards, so nobody walks into the one in front.
     const place = [];
     [3, 2, 1, 0, 4, 5, 6, 7].forEach((i) => {
-      const n = notes[i], q = trips[i], size = gap / 10 * TUNE[i][2], dir = q.left ? 1 : -1;
+      const n = notes[i], q = trips[i], size = gap / 10 * TUNE[i][2] * .87, dir = q.left ? 1 : -1;
       // How far along the way in, and whether stopped to look around.
       let time = t - q.begin, gone = 0, look = 0, walking = false, from = 0;
       if (time >= q.end - q.begin) gone = q.far;
@@ -681,35 +686,42 @@
           time -= stop;
         }
       }
-      const next = i + dir, was = n.gone || 0;
+      const next = i + dir, was = n.gone || 0, dt = Math.max(0, t - (n.time || 0));
+      // Ease every change of pace, pose or glance instead of snapping to it.
+      const soft = (key, goal, ms) => n[key] = still || n[key] === undefined ? goal : n[key] + (goal - n[key]) * (1 - Math.exp(-dt / ms));
       if (!still) {
         // Never faster than a walk, so anyone held up catches up on foot.
-        gone = Math.min(gone, was + q.v * 1.35 * Math.max(0, t - (n.time || 0)));
+        gone = Math.min(gone, was + q.v * 1.35 * dt);
         if (place[next] !== undefined && i !== 4) gone = Math.min(gone, dir * (place[next] - at[i]) - Math.min(gap * 2.7, Math.abs(at[next] - at[i])) + q.far);
         gone = Math.max(gone, Math.min(was, q.far));
-        if (!look) walking = gone > was + .01 || (walking && t === n.time);
-        n.gone = gone; n.time = t;
+        if (!look) walking = dt ? gone > was + q.v * dt * .1 : !!n.walking;
+        n.gone = gone; n.time = t; n.walking = walking;
       }
       place[i] = at[i] - dir * (q.far - gone);
-      let x = place[i], face = gone < q.far - .5 && gone > 0 ? dir : 0, stride = gone, up = 0, stepping = walking ? 1 : 0;
+      const shown = soft('shown', gone, 160);
+      let x = at[i] - dir * (q.far - shown), face = gone < q.far - .5 && gone > 0 ? dir : 0, stride = shown, up = 0, stepping = walking ? 1 : 0;
       const here = gone >= q.far - .5;
       if (play) up = Math.sin(clamp((round - onset[i]) / 400) * Math.PI);
       // Scrolling on: they turn round and scurry back the way they came.
       if (away > 0) { const run = W * .75 * away * away; x -= dir * run; stride += run * .6; face = -dir; stepping = 1; up = 0; }
+      stepping = soft('stepping', stepping, 140);
+      const toe = face || (i % 2 ? 1 : -1);
+      face = soft('face', face, 160);
 
       const phase = stride / (gap * 1.75) * Math.PI * 2 / 1.6, bob = stepping * Math.abs(Math.sin(phase)) * 1.3;
       const sway = stepping * Math.sin(phase) * 4 + (look ? Math.sin(look * Math.PI * 2) * 5 : 0);
-      put(n.all, { transform: `translate(${x.toFixed(1)} ${(ground(x) - up * gap * 1.25).toFixed(1)}) scale(${size.toFixed(3)})`, opacity: (1 - seg(fade, .45, 1)).toFixed(3) });
-      put(n.body, { transform: `translate(0 ${f1d(-bob)}) rotate(${f1d(sway)})` });
-      const take = stepping || up ? Math.floor(t / 249) % 3 : n.take < 0 ? 0 : n.take;
+      if (n.size !== size) { n.size = size; n.all.style.width = 40 * size + 'px'; n.all.style.height = 64 * size + 'px'; }
+      n.all.style.transform = `translate3d(${(x - 20 * size).toFixed(2)}px, ${(ground(x) - up * gap * 1.25 - 40 * size).toFixed(2)}px, 0)`;
+      n.all.style.opacity = (1 - seg(fade, .45, 1)).toFixed(3);
+      put(n.body, { transform: `translate(0 ${(-bob).toFixed(2)}) rotate(${sway.toFixed(2)})` });
+      const take = stepping > .3 || up ? Math.floor(t / 280) % 3 : n.take < 0 ? 0 : n.take;
       if (take !== n.take) { n.take = take; put(n.head, { d: n.takes[take][0] }); put(n.stem, { d: n.takes[take][1] }); }
 
       // Legs: hip, knee, foot. Feet swing in turn when walking and dangle in a hop.
-      const toe = face || (i % 2 ? 1 : -1);
       put(n.legs, { d: [-3.4, 3].map((hip, k) => {
-        const a = phase + k * Math.PI, reach = stepping * Math.cos(a) * 4.2 * (face || 1), lift = stepping * Math.max(0, Math.sin(a)) * 3.6 + up * (k ? 1 : 2.4);
+        const a = phase + k * Math.PI, reach = stepping * Math.cos(a) * 4.2 * toe, lift = stepping * Math.max(0, Math.sin(a)) * 3.6 + up * (k ? 1 : 2.4);
         const fx = hip + reach, fy = 16 - lift;
-        return `M${hip} 5Q${f1d((hip + fx) / 2 + toe * (1 + lift * .5))} ${f1d(10.5 - lift * .3)} ${f1d(fx)} ${f1d(fy)}l${f1d(toe * 3)} ${f1d(.2 - up)}`;
+        return `M${hip} 5Q${((hip + fx) / 2 + toe * (1 + lift * .5)).toFixed(2)} ${(10.5 - lift * .3).toFixed(2)} ${fx.toFixed(2)} ${fy.toFixed(2)}l${toe * 3} ${(.2 - up).toFixed(2)}`;
       }).join('') });
 
       // Eyes: ahead when walking; left, up and right when stopped; at the pointer once settled.
@@ -721,19 +733,19 @@
         if (pointer && mouse.matches) { const dx = pointer[0] - x, dy = pointer[1] - (low - pin.getBoundingClientRect().top * -1), d = Math.hypot(dx, dy) || 1; gx = dx / d * 1.3; gy = dy / d * 1.3; }
         if (up) gy = -1.1;
       }
+      gx = soft('gx', gx, 90); gy = soft('gy', gy, 90);
       const shut = !still && (t + i * 1370) % (3300 + i * 410) < 170;
       n.eyes.forEach(([white, pupil], k) => {
         const ex = (k ? 3.3 : -2.7) + face * .9, ey = (k ? -1.9 : -.7);
-        put(white, { cx: f1d(ex), cy: f1d(ey), rx: 2.5, ry: shut ? .45 : 2.7 });
-        put(pupil, { cx: f1d(ex + gx), cy: f1d(ey + gy), opacity: shut ? 0 : 1 });
+        put(white, { cx: ex.toFixed(2), cy: ey.toFixed(2), rx: 2.5, ry: shut ? .45 : 2.7 });
+        put(pupil, { cx: (ex + gx).toFixed(2), cy: (ey + gy).toFixed(2), opacity: shut ? 0 : 1 });
       });
     });
     return !still && fade < 1;
   }
   const step = (now) => {
-    const next = Math.floor((now - began) / 83);
     if (staff.fade >= 1 || calm.matches) { dancing = false; return; }
-    if (began && next !== tick) { tick = next; dance(now); }
+    if (began) dance(now);
     requestAnimationFrame(step);
   };
   const strikeUp = () => { if (!dancing && staff && staff.fade < 1 && !calm.matches) { dancing = true; requestAnimationFrame(step); } };
@@ -753,8 +765,8 @@
     const ph = W <= 760, low = H < 560, pad = ph ? 20 : 44, hover = mouse.matches;
     const t1 = ease(seg(p, 0, .16)), t2 = ease(seg(p, .6, .86)), live = p > .88, end = seg(p, .86, .96);
 
-    // First picture: five lines across the screen, clear of the button above them.
-    const ly0 = H * (ph ? .82 : low ? .835 : .745), gap0 = ph ? 16 : low ? 9 : 22;
+    // First picture: five lines across the screen, clear of the words above them.
+    const ly0 = H * (ph ? .79 : low ? .8 : .72), gap0 = ph ? 16 : low ? 9 : 22;
     // Second: the logo, with room for the verse. Third: the logo larger, holding the videos.
     const k1 = Math.min(ph ? W * .84 : Math.min(980, W * .6), low ? H * .85 : H * 1.02) / 720;
     const x1 = (W - 720 * k1) / 2, y1 = H * (ph ? .25 : low ? .17 : .16);
@@ -842,7 +854,7 @@
     });
     set($('mark'), { left: pad, width: mw, top: (head - mw * 268 / 720) / 2 }); show($('mark'), seg(p, .1, .18));
 
-    set($('intro'), { top: ny + row2 + f1 * (ph ? 1.13 : 1.2) }); show($('intro'), 1 - seg(p, .01, .09));
+    set($('intro'), { top: ny + row2 + f1 * (ph ? 1.13 : 1.2) }); show($('intro'), 1 - seg(p, .004, .032)); show($('hint'), 1 - seg(p, .01, .05));
     set($('verse'), { top: y1 + 300 * k1 + (ph ? 40 : low ? 14 : 36) }); show($('verse'), p > .16 ? 1 - seg(p, .57, .65) : 0);
     [[.18, .25], [.28, .34], [.34, .41], [.41, .47]].forEach(([a, b], i) => { lines[i].style.opacity = seg(p, a, b).toFixed(3); });
 
@@ -859,10 +871,6 @@
     stage.style.setProperty('--stage-bg', `rgb(${c.map(v => Math.round(mix(255, v, tint))).join(',')})`);
     return busy;
   }
-
-  $('skip').textContent = '最新詩歌：' + five[0].title;
-  $('skip').href = links(five[0]).youtube;
-  $('skip').addEventListener('click', playHere(() => five[0]));
 
   // —— Song wall ——
   const wall = $('wall');

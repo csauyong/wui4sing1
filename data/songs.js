@@ -4,7 +4,7 @@
   ADDING A NEW SONG
   1. Copy the first { ... } block in `songs` below and paste it at the very top
      of the list. Newest goes first: the first five songs fill the logo at the
-     top of the home page, and the very first one is the "latest song" button.
+     top of the home page.
   2. Change the values. Only id, title, book, ref, colour and video are needed
      on day one. Leave a line out if you don't have it yet.
   Everything else (the song count, the Bible order, the buttons) updates itself.
