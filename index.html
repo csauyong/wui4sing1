@@ -100,6 +100,7 @@
   .intro{left:var(--pad);right:var(--pad);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px}
   .intro p{font-size:28px;font-weight:500}
   .rule{background:var(--ink)}
+  .tune{inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
   .key{padding:0;border:0;overflow:hidden;background:var(--ink)}
   .key img{width:100%;height:100%;object-fit:cover}
   .key:focus-visible{outline:none}
@@ -343,6 +344,8 @@
 <a class="skip-link" href="#songs">跳到詩歌</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Treble clef from the Bravura music font (SIL Open Font License), 10 units to one staff space -->
+  <symbol id="clef" overflow="visible"><path d="M15 -16.6Q15 -17 15 -17.1Q15.1 -17.2 15.3 -17.4Q18.6 -20.4 20.7 -24.2Q22.8 -28 22.9 -32.6Q22.9 -35.2 22.2 -37.7Q21.5 -40.1 20.3 -41.9Q19.8 -42.6 19.2 -43.2Q18.6 -43.9 18.2 -43.9Q17.8 -43.9 17 -43.3Q16.2 -42.7 15.6 -42Q13.4 -39.5 12.5 -36.1Q11.6 -32.8 11.7 -29.6Q11.7 -27.8 11.8 -26Q12 -24.3 12.2 -23Q12.3 -22.7 12.3 -22.5Q12.2 -22.3 11.9 -22Q7.4 -18.5 3.8 -14Q0.2 -9.5 0 -3.5Q0 1.9 3.6 5.9Q7.2 9.9 14.6 10.1Q15.3 10.1 16 10Q16.7 10 17.3 9.8Q17.6 9.8 17.8 9.8Q17.9 9.8 17.9 10.2Q18.3 12.3 18.6 14.5Q19 16.8 19 18.2Q18.8 22.5 16.7 23.8Q14.6 25 12.6 24.9Q11 24.8 10.2 24.5Q9.4 24.1 9.4 23.7Q9.4 23.5 9.7 23.4Q10 23.2 10.7 23Q11.7 22.8 12.5 21.9Q13.4 21 13.4 19.3Q13.4 17.6 12.4 16.4Q11.4 15.2 9.6 15.2Q7.5 15.2 6.4 16.6Q5.3 17.9 5.3 19.8Q5.2 21.9 6.8 24Q8.4 26.2 12.9 26.3Q15.1 26.4 17.8 24.9Q20.5 23.3 20.8 18.3Q20.7 16.5 20.4 14.1Q20 11.7 19.6 9.8Q19.5 9.4 19.6 9.3Q19.7 9.2 20.1 9.1Q23.2 7.8 25 5.4Q26.8 3 26.8 -0.4Q26.8 -4.4 24.2 -7.2Q21.7 -10 17.2 -10.1Q16.4 -10 16.3 -10.2Q16.1 -10.3 16 -10.8ZM18.8 -37.7Q19.8 -37.7 20.5 -36.9Q21.2 -36.1 21.2 -34.4Q21.1 -31.1 18.9 -28.4Q16.8 -25.7 14.2 -23.6Q14 -23.4 13.9 -23.5Q13.8 -23.6 13.7 -24Q13.6 -24.8 13.6 -25.7Q13.5 -26.7 13.5 -27.6Q13.6 -32.4 15.2 -35Q16.9 -37.7 18.8 -37.7ZM14.4 -10.5Q14.6 -10 14.4 -9.8Q14.4 -9.7 13.8 -9.5Q11.2 -8.6 9.6 -6.5Q8.1 -4.4 8 -1.8Q8.1 1 9.3 2.8Q10.6 4.6 12.6 5.3Q12.9 5.4 13.2 5.5Q13.5 5.6 13.7 5.6Q14 5.6 14.1 5.4Q14.2 5.3 14.2 5.1Q14.2 4.9 14 4.8Q13.8 4.7 13.6 4.6Q12.3 4 11.5 2.9Q10.8 1.7 10.7 0.3Q10.8 -1.4 11.8 -2.6Q12.9 -3.8 14.7 -4.4Q15.2 -4.5 15.3 -4.4Q15.5 -4.4 15.5 -4L17.5 7.9Q17.6 8.2 17.5 8.3Q17.4 8.4 17 8.4Q16.5 8.5 15.9 8.6Q15.3 8.6 14.7 8.6Q9.4 8.6 6.3 6Q3.3 3.4 3.2 -0.8Q3.1 -2.6 3.8 -4.9Q4.5 -7.2 6.9 -10.1Q8.7 -12 10.2 -13.4Q11.6 -14.6 13 -15.8Q13.3 -16 13.4 -16Q13.6 -15.9 13.6 -15.6ZM17.2 -4.1Q17.1 -4.5 17.2 -4.6Q17.3 -4.7 17.6 -4.7Q20.1 -4.4 21.8 -2.6Q23.5 -0.8 23.6 1.8Q23.5 3.8 22.5 5.2Q21.5 6.7 19.8 7.5Q19.4 7.7 19.3 7.7Q19.2 7.6 19.2 7.3Z" stroke="currentColor" stroke-width=".7" fill="currentColor"/></symbol>
   <symbol id="logo" viewBox="0 0 720 268">
     <path d="M12 21.5h696v7H12zM12 81.5h696v7H12zM12 141.5h696v7H12zM12 201.5h696v7H12zM12 258.5h696v7H12z"/>
     <path d="M638 22l44-14h8q17 0 17 11v3zM474 82l74-36h98q26 0 26 19v17zM326 142l104-36h171q27 0 27 20v16zM168 202l104-37h284q28 0 28 20v17zM10 259l108-37h398q29 0 29 21v16z"/>
@@ -381,6 +384,7 @@
       <span aria-hidden="true">曠</span><span aria-hidden="true">野</span><span aria-hidden="true">回</span><span aria-hidden="true">聲</span>
       <span class="jp" aria-hidden="true">wui4</span><span class="jp" aria-hidden="true">sing1</span>
     </h1>
+    <svg class="tune" id="tune" aria-hidden="true"></svg>
     <svg class="mark" id="mark" viewBox="0 0 720 268" aria-hidden="true"><use href="#logo"/></svg>
     <nav class="stage-nav" aria-label="主選單">
       <a href="#songs">詩歌</a><a href="#albums">專輯</a><a href="#about">我們</a><a href="#contact">奉獻及聯絡</a>
@@ -597,6 +601,55 @@
     return -1;
   }
 
+  // —— Eight notes for the eight of us ——
+  // The opening of the chorus of 等後,「當我靜候 放下纏累」: one note for each word, as
+  // [steps above the bottom line, length in beats, how high this one hops].
+  // The first two walk in, then the other six join. Once everyone is in place they
+  // hop through the tune in time (66 beats a minute), three times at most.
+  const TUNE = [[2, .5, 1.15], [1, .5, 1], [0, 1, .85], [0, .5, 1.2], [1, .25, .75], [0, .25, .95], [-1, .5, 1.1], [0, .5, .85]];
+  const HOP = 260, BEAT = 60000 / 66, REST = 7000;
+  const onset = TUNE.map((_, i) => TUNE.slice(0, i).reduce((s, n) => s + n[1], 0) * BEAT), phrase = onset[7] + 600;
+  const setOff = TUNE.map((_, i) => 500 + HOP * (i < 2 ? i * 1.6 : 10.5 + (i - 2) * 1.6));
+  const settled = setOff[7] + HOP + 1300;
+  const svg = (tag, props) => { const n = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in props) n.setAttribute(k, props[k]); return n; };
+  const clef = svg('use', { href: '#clef' });
+  const notes = TUNE.map(([, beats]) => {
+    // Drawn with one staff space as 10 units: head, stem, then a flag for each halving of the beat.
+    const flag = (y) => `M5.4 ${y}h1.9c.4 6.4 9.6 8.6 6.4 19.6c-.4-6.6-3.7-9.4-8.3-10.4z`;
+    const g = svg('g', {});
+    g.append(svg('ellipse', { rx: 6.7, ry: 4.7, transform: 'rotate(-22)' }),
+      svg('path', { d: 'M5.4-34h1.9v32h-1.9z' + (beats < 1 ? flag(-34) : '') + (beats < .5 ? flag(-26) : '') }));
+    return g;
+  });
+  $('tune').append(clef, ...notes);
+  let staff = null, began = 0, dancing = false;
+  function dance(now = performance.now()) {
+    const { top, low, gap, W, pad, away, fade } = staff, still = calm.matches;
+    const t = still ? 1e9 : began ? now - began : 0;
+    const space = (low - top) / 4, k = gap / 10;
+    clef.setAttribute('transform', `translate(${pad} ${low - space}) scale(${k})`);
+    clef.setAttribute('opacity', 1 - seg(fade, 0, .5));
+    // Longer notes get more room, as they do in a score.
+    const x0 = pad + gap * (W > 760 ? 6 : 4.8), room = TUNE.map(n => .6 + n[1] * .8), all = room.slice(0, 7).reduce((a, b) => a + b, 0);
+    const at = TUNE.map((_, i) => x0 + room.slice(0, i).reduce((a, b) => a + b, 0) / all * (W - pad - gap * 1.5 - x0));
+    at.push(W + gap * 4);
+    const height = (i) => low - (TUNE[i] ? TUNE[i][0] : 2) * space / 2;
+    const round = (t - settled) % (phrase + REST), play = !still && t > settled && t < settled + 3 * (phrase + REST);
+    notes.forEach((n, i) => {
+      // Walking in: one hop for each place in the tune, from the right-hand edge.
+      const s = clamp((t - setOff[i]) / HOP, 0, 8 - i), from = 8 - Math.floor(s), f = s % 1, to = Math.max(i, from - 1);
+      let x = mix(at[from], at[to], ease(f)), y = mix(height(from), height(to), ease(f)), up = Math.sin(f * Math.PI);
+      if (play) up = Math.max(up, Math.sin(clamp((round - onset[i]) / 380) * Math.PI) * .8);
+      // Scrolling on: they hop away to the left while the lines turn into the logo.
+      if (away > 0) { x -= W * 1.1 * away * away * (1 - i * .03); up = Math.max(up, Math.abs(Math.sin(away * 14 - i * .8)) * Math.min(1, away * 5)); }
+      n.setAttribute('transform', `translate(${x.toFixed(2)} ${(y - up * gap * TUNE[i][2] * 1.15).toFixed(2)}) scale(${k}) rotate(${(up * -9).toFixed(2)})`);
+      n.setAttribute('opacity', 1 - seg(fade, .3, 1));
+    });
+    return !still && fade < 1 && t < settled + 3 * (phrase + REST);
+  }
+  const step = (now) => { dancing = began > 0 && dance(now); if (dancing) requestAnimationFrame(step); };
+  const strikeUp = () => { if (!dancing && staff && staff.fade < 1) { dancing = true; requestAnimationFrame(step); } };
+
   let told = null;
   function tell(s) {
     if (told === s) return;
@@ -613,7 +666,7 @@
     const t1 = ease(seg(p, 0, .16)), t2 = ease(seg(p, .6, .86)), live = p > .88, end = seg(p, .86, .96);
 
     // First picture: five lines across the screen, clear of the button above them.
-    const ly0 = H * (ph || low ? .86 : .77), gap0 = ph ? 13 : low ? 10 : 22;
+    const ly0 = H * (ph || low ? .86 : .77), gap0 = ph ? 13 : low ? 9 : 22;
     // Second: the logo, with room for the verse. Third: the logo larger, holding the videos.
     const k1 = Math.min(ph ? W * .84 : Math.min(980, W * .6), low ? H * .85 : H * 1.02) / 720;
     const x1 = (W - 720 * k1) / 2, y1 = H * (ph ? .25 : low ? .17 : .16);
@@ -646,6 +699,7 @@
     // Any measurement: its value in the plain logo, blended with its value in each open state.
     const blend = (plain, open) => rest * plain + weight.reduce((sum, w, o) => sum + (w ? w * open(o) : 0), 0);
 
+    const spot = [];
     LOGO.forEach((L, i) => {
       const s = songAt[i], key = keys[i];
       const plainH = (L[3] - L[2] - 3) * k2, full = 712 * k2;
@@ -657,6 +711,7 @@
       const width2 = blend((L[1] - L[0]) * k2, (o) => o === i ? openW : (L[1] - L[0]) * k2);
 
       const ly = mix(mix(ly0 + i * gap0, y1 + (L[3] - 3.5) * k1, t1), line, t2);
+      spot.push(ly + 1.5);
       const kh = mix(mix(0, (L[3] - L[2] - 3) * k1, t1), h2, t2);
       set(rules[i], { left: mix(mix(0, x1 + 12 * k1, t1), x2 + 12 * k2, t2), top: ly, width: mix(mix(W, 696 * k1, t1), 696 * k2, t2), height: mix(mix(3, 7 * k1, t1), lt2, t2) });
       if (!key) return;
@@ -674,6 +729,10 @@
       img.style.objectPosition = '50% ' + mix(s.focus ?? 50, 50, weight[i]).toFixed(1) + '%';
       key.lastChild.style.opacity = weight[i].toFixed(3);
     });
+
+    staff = { top: spot[0], low: spot[4], gap: gap0, W, pad, away: seg(p, .004, .11), fade: seg(p, .02, .09) };
+    show($('tune'), staff.fade < 1 ? 1 : 0);
+    dance(); strikeUp();
 
     // The name: fills the first screen, then sits beside the small logo at the logo's own height.
     const f1 = ph ? Math.min((W - 2 * pad - 14) / 2 / ADV, H * .27) : Math.min((W - 2 * pad) * .205 / ADV, H * (low ? .34 : .36));
@@ -846,7 +905,7 @@
   addEventListener('scroll', queue, { passive: true });
   calm.addEventListener('change', queue);
   new ResizeObserver(queue).observe(pin);
-  addEventListener('load', queue);
+  addEventListener('load', () => { began = performance.now(); queue(); });
   document.fonts.ready.then(() => { measure(); queue(); });
   document.fonts.addEventListener('loadingdone', () => { measure(); queue(); });
   measure(); frame();
