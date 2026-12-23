@@ -231,16 +231,16 @@
 
   /* —— Albums: sleeves standing in a row; the front one falls forward to show the next —— */
   .albums{
-    --size:clamp(240px,min(40vw,100svh - 236px),660px);--peek:24px;
+    --size:clamp(240px,min(40vw,100svh - 232px),660px);--peek:24px;
     display:grid;grid-template-columns:var(--size) minmax(0,1fr);align-items:end;gap:0 clamp(36px,6vw,110px);
-    padding:46px var(--pad) 0;overflow:hidden;
+    padding:44px var(--pad) 48px;overflow:hidden;
     background:var(--album-bg,#FFD452);border-top:var(--line) solid var(--ink);border-bottom:var(--line) solid var(--ink);
     transition:background-color .5s;
   }
   .crate{position:relative;height:calc(var(--size) + var(--peek) * 3);cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
   .sleeve{
     position:absolute;left:0;bottom:0;width:var(--size);height:var(--size);
-    border:var(--line) solid var(--ink);border-bottom:0;background:var(--ink);transform-origin:50% 100%;
+    border:var(--line) solid var(--ink);background:var(--ink);transform-origin:50% 100%;
     transform:perspective(2200px) translateY(calc(var(--d) * (var(--peek) + var(--size) * .05) * -1)) scale(calc(1 - var(--d) * .05));
     transition:transform .6s var(--spring) var(--wait,0ms),visibility 0s;
   }
@@ -250,37 +250,34 @@
     transition:transform .5s cubic-bezier(.55,0,.85,.5) var(--wait,0ms),visibility 0s calc(.5s + var(--wait,0ms));
   }
   @media (hover:hover){.crate:hover .front{transform:perspective(2200px) rotateX(-9deg)}}
-  .album-list{margin:0;padding:0 0 34px;list-style:none}
-  .album-list li{border-top:3px solid var(--ink)}
-  .album-list h3{font-size:clamp(23px,2.5vw,38px);line-height:1.3;font-weight:400}
-  .album-list h3 button{display:block;width:100%;padding:13px 0;border:0;background:none;text-align:left;font-weight:inherit}
-  .album-list h3 button:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
-  .album-list h3 button:active{opacity:.6}
-  .album-list li[aria-current] h3{font-weight:700}
-  .album-list li[aria-current] h3 button{padding-bottom:0;text-decoration:none;cursor:default}
-  .album-more{padding-bottom:20px}
-  .album-more .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  /* Every album's text shares one space, so nothing jumps when they change. */
+  .album-side{position:relative;display:grid;min-height:var(--size)}
+  .album{grid-area:1/1;display:flex;flex-direction:column;align-items:flex-start;visibility:hidden;opacity:0;transition:opacity .2s,visibility 0s .2s}
+  .album[data-on]{visibility:visible;opacity:1;transition:opacity .4s .25s,visibility 0s .2s}
+  .album h3{font-size:clamp(36px,4.6vw,74px);line-height:1.2}
+  .album h3 small{display:inline-block;font-size:.56em;font-weight:inherit}
+  .album .when{padding-top:8px;font-size:18px}
+  .album .idea{max-width:27em;padding:clamp(14px,1.8vw,28px) 0 28px;font-size:clamp(19px,1.55vw,25px);line-height:1.75}
+  .album .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-right:168px}
   .btn svg{flex:none;width:22px;height:22px;margin:0 9px 0 -5px}
-  .flip{display:none}
+  .flip{position:absolute;right:0;bottom:0;display:flex;gap:6px}
+  .flip button{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:none;box-shadow:inset 0 0 0 2px var(--ink);transition:transform .3s var(--spring)}
+  @media (hover:hover){.flip button:hover{background:var(--ink);color:var(--paper)}}
+  .flip button:active{transform:scale(.94)}
+  .flip svg{width:24px;height:24px}
+  @media (max-width:1100px){.album .btn{padding:0 18px;font-size:17px}}
+  @media (max-width:1000px){
+    .album .btn{width:48px;padding:0}
+    .album .btn svg{margin:0;width:26px;height:26px}
+    .album .btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  }
   @media (max-width:760px){
-    .albums{--size:min(100vw - 40px,100svh - 330px,460px);--peek:15px;display:block;position:relative;padding-top:26px;border-bottom:0}
+    .albums{--size:clamp(240px,min(100vw - 40px,100svh - 440px),460px);--peek:15px;display:block;padding:28px var(--pad) 32px}
     .crate{width:var(--size);margin:0 auto}
-    /* The line the sleeves stand on, right across the screen. */
-    .crate::after{content:"";position:absolute;left:-50vw;right:-50vw;bottom:calc(var(--line) * -1);height:var(--line);background:var(--ink)}
-    .album-side{position:relative;padding:18px 0 28px}
-    .album-list{padding:0}
-    .album-list li{border:0}
-    .album-list li:not([aria-current]){display:none}
-    .album-list h3{font-size:25px;white-space:nowrap}
-    .album-list h3 button{padding:0}
-    .album-more{padding:0}
-    .album-more p{min-height:48px;display:flex;align-items:center}
-    .album-more .btns{display:grid;grid-template-columns:1fr 1fr;margin-top:10px}
-    .album-more .btn{font-size:16px;padding:0 4px}
-    .flip{position:absolute;right:0;top:51px;display:flex;gap:8px}
-    .flip button{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--ink);color:var(--paper)}
-    .flip button:active{transform:scale(.94)}
-    .flip svg{width:24px;height:24px}
+    .album-side{min-height:0;padding-top:24px}
+    .album h3{font-size:32px}
+    .album .when{padding-top:4px;font-size:17px}
+    .album .idea{padding:12px 0 20px;font-size:18px;line-height:1.7}
   }
 
   /* —— About —— */
@@ -359,6 +356,7 @@
   <symbol id="i-form" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4H5v17h14V4h-3.5"/><path d="M8.5 2.5h7v3.5h-7z"/><path d="M8.5 11h7M8.5 15.5h4.5"/></g></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5h19v14h-19z"/><path d="M3 5.8l9 7.2 9-7.2"/></g></symbol>
   <symbol id="i-out" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M8.5 7H17v8.5"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></symbol>
   <symbol id="i-prev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M20 12H4.5M11 5l-7 7 7 7"/></symbol>
   <symbol id="i-next" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15.5M13 5l7 7-7 7"/></symbol>
 </svg>
@@ -418,9 +416,9 @@
 <section class="albums" id="albums" aria-label="專輯">
   <div class="crate" id="crate"></div>
   <div class="album-side">
-    <ol class="album-list" id="album-list"></ol>
     <div class="flip">
       <button type="button" id="flip-prev" aria-label="上一張"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
+      <button type="button" id="flip-auto" aria-label="暫停自動翻頁"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
       <button type="button" id="flip-next" aria-label="下一張"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
     </div>
   </div>
@@ -762,17 +760,19 @@
     n.style.zIndex = N - i;
     return n;
   });
-  const entries = albums.map((a, i) => {
-    const out = (cls, name, href, ic) => el('a', { className: 'btn ' + cls, href, target: '_blank', rel: 'noopener' }, icon(ic), name);
-    const name = el('button', { type: 'button' }, a.title);
-    name.addEventListener('click', () => flipTo(i));
-    return el('li', {}, el('h3', { className: 'display' }, name), el('div', { className: 'album-more' },
-      el('p', {}, (a.kind || '專輯') + '，' + day(a.released)),
+  const texts = albums.map((a) => {
+    const out = (cls, name, href, ic) => el('a', { className: 'btn ' + cls, href, target: '_blank', rel: 'noopener' }, icon(ic), el('span', {}, name));
+    // Anything in brackets at the end of a title is set smaller.
+    const [, name, extra] = a.title.match(/^(.*?)\s*(\(.*\))?$/);
+    return el('article', { className: 'album' },
+      el('h3', { className: 'display' }, name + ' ', ...(extra ? [el('small', {}, extra)] : [])),
+      el('p', { className: 'when' }, (a.kind || '專輯') + '，' + day(a.released)),
+      el('p', { className: 'idea' }, a.idea || ''),
       el('div', { className: 'btns' },
         out('', 'Spotify', 'https://open.spotify.com/album/' + a.spotify, 'i-spotify'),
-        out('line', 'Apple Music', 'https://music.apple.com/gb/album/' + a.apple, 'i-apple'))));
+        out('', 'Apple Music', 'https://music.apple.com/gb/album/' + a.apple, 'i-apple')));
   });
-  crate.append(...sleeves); $('album-list').append(...entries);
+  crate.append(...sleeves); document.querySelector('.flip').before(...texts);
   let front = 0;
   function flipTo(to) {
     const from = front;
@@ -785,11 +785,32 @@
       n.classList.toggle('down', i < front);
       n.classList.toggle('front', i === front);
       n.ariaHidden = String(i !== front);
-      entries[i].toggleAttribute('aria-current', i === front);
-      entries[i].lastChild.hidden = i !== front;
+      texts[i].toggleAttribute('data-on', i === front);
     });
     $('albums').style.setProperty('--album-bg', albums[front].colour || '#fff');
+    wait();
   }
+  // They turn by themselves every eight seconds, but only while the covers are on
+  // screen, and never while someone is about to press a button or has paused them.
+  // Any flip by hand starts the eight seconds again.
+  let auto = !calm.matches, seen = false, busy = false, clock = 0;
+  function wait() {
+    clearTimeout(clock);
+    if (auto && seen && !busy && !document.hidden && !player.open) clock = setTimeout(() => flipTo(front + 1), 8000);
+  }
+  const autoButton = () => {
+    $('flip-auto').setAttribute('aria-label', auto ? '暫停自動翻頁' : '自動翻頁');
+    $('flip-auto').querySelector('use').setAttribute('href', auto ? '#i-pause' : '#i-play');
+  };
+  $('flip-auto').addEventListener('click', () => { auto = !auto; autoButton(); wait(); });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; wait(); }, { threshold: .6 }).observe(crate);
+  document.addEventListener('visibilitychange', wait);
+  player.addEventListener('close', wait);
+  const side = document.querySelector('.album-side');
+  side.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') { busy = !!e.target.closest('a'); wait(); } });
+  side.addEventListener('pointerleave', () => { busy = false; wait(); });
+  side.addEventListener('focusin', (e) => { busy = e.target.matches('a:focus-visible'); wait(); });
+  side.addEventListener('focusout', () => { busy = false; wait(); });
   $('flip-prev').addEventListener('click', () => flipTo(front - 1));
   $('flip-next').addEventListener('click', () => flipTo(front + 1));
   // Click or tap for the next one; on a phone, swiping sideways goes either way.
@@ -801,7 +822,7 @@
   });
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(k => crate.addEventListener(k, () => { grab = null; }));
   crate.addEventListener('click', () => { if (!swiped) flipTo(front + 1); });
-  flipTo(0);
+  autoButton(); flipTo(0);
 
   // —— Bar ——
   const bar = $('bar'), barLinks = [...bar.querySelectorAll('nav a')], places = barLinks.map(a => document.querySelector(a.hash));

@@ -28,7 +28,8 @@
     apple    the number at the end of the Apple Music song link
 
   ALBUMS are at the bottom of this file and work the same way. `kind` is what the
-  website calls it, such as 'EP'; leave it out and it says 專輯. `colour` is the
+  website calls it, such as 'EP'; leave it out and it says 專輯. `idea` is the short text about
+  the concept, best under 80 characters. `colour` is the
   background behind the cover; pick one the cover stands out against.
 */
 window.WUI4SING1 = {
@@ -230,6 +231,7 @@ window.WUI4SING1 = {
       id: 'adolescence',
       title: '信仰青春期',
       released: '2026-09-15',
+      idea: '如果信仰也有青春期，那會是一段怎樣的日子？青春期的我們或許就像這顆平平無奇的薯仔，看似充滿瑕疵，但我們是祂親手所造的，在祂眼中是美好的。',
       cover: 'media/covers/adolescence.jpg',
       alt: '藍底上一個貼着星星和愛心貼紙的薯仔',
       colour: '#FFD452',
@@ -239,7 +241,9 @@ window.WUI4SING1 = {
     {
       id: 'spring-onion',
       title: '信仰青蔥期 (Instrumental)',
+      kind: '純音樂 EP',
       released: '2026-09-29',
+      idea: '《信仰青春期》的純音樂版本，收錄專輯裏的五首詩歌。',
       cover: 'media/covers/spring-onion.jpg',
       alt: '藍底上一束貼着星星貼紙的青蔥',
       colour: '#BFE36B',
@@ -251,6 +255,7 @@ window.WUI4SING1 = {
       title: '從馬槽到空墓',
       kind: 'EP',
       released: '2026-04-05',
+      idea: '救恩不是一個瞬間，是一段旅程。牧羊人聽見的那個喜訊，與以馬忤斯路上擘餅的那一刻，其實是連貫的一個故事。',
       cover: 'media/covers/manger-to-tomb.jpg',
       alt: '粉彩色的屋形與圓形構圖',
       colour: '#FBCFC0',
@@ -261,6 +266,7 @@ window.WUI4SING1 = {
       id: 'faithful',
       title: '從一而終',
       released: '2026-02-06',
+      idea: '如果信仰是一本書，那麼專輯裏的四首詩歌，就像是它的目錄，各自描述了一個篇章：從創造開始，經歷等候和救贖，直至在神同在裏的永生。',
       cover: 'media/covers/faithful.jpg',
       alt: '灰色布面書封，中間開了一個方窗',
       colour: '#B4C4F0',
