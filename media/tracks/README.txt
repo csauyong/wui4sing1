@@ -15,7 +15,7 @@ for archival but are excluded from the Cloudflare deploy by /.assetsignore.
   track-03-cover-web.jpg      track-03-cover.png
   track-04-cover-web.jpg      track-04-cover.jpg
 
-Current running order (see TRACKS in index.html):
+Current running order (set by `player` in data/songs.js):
 
   1. 等後      Lamentations 3:25-26 · 耶利米哀歌
   2. 復甦      Ezekiel 37:7-10 · 以西結書
